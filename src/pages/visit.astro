@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+const embed = `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&output=embed`;
+---
+<Base title="Visit our shop in Deira" description={`Find Sandheere Fashion at ${site.address.shop}, ${site.address.area}, Dubai. Open ${site.hours.label.toLowerCase()}. Nearest metro: ${site.nearestMetro}.`}>
+  <section class="wrap page-head">
+    <h1>Visit the shop</h1>
+    <p>Come and see the fabrics in person. We are inside Souk Somali in Al Ras, a short walk from the Deira creek.</p>
+  </section>
+
+  <section class="wrap section visit">
+    <div class="details">
+      <dl>
+        <div><dt><Icon name="pin" /> Address</dt><dd>{site.address.shop}<br />{site.address.area}, {site.address.city}<br />{site.address.country}</dd></div>
+        <div><dt><Icon name="clock" /> Opening hours</dt><dd>{site.hours.label}</dd></div>
+        <div><dt><Icon name="phone" /> Phone and WhatsApp</dt><dd><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></dd></div>
+      </dl>
+      <h2>Getting here</h2>
+      <p>Take the Dubai Metro Green Line to {site.nearestMetro.replace(' (Green Line)', '')} station, then walk to Souk Somali. If you get lost, send us a WhatsApp and we'll guide you.</p>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href={site.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="btn btn-whatsapp" href={whatsappLink('Salaam, I am coming to the shop. Can you send me your location?')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ask for directions</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Map showing Sandheere Fashion in Souk Somali, Al Ras, Deira" src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head h1 { color: var(--indigo); }
+  .visit { padding-top: 0; display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  dl { margin: 0 0 2rem; display: grid; gap: 0; }
+  dl div { padding: 1rem 0; border-top: 1px solid var(--mist); }
+  dt { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--rose); margin-bottom: 0.3rem; }
+  dt :global(svg) { width: 1.2rem; height: 1.2rem; }
+  dd { margin: 0; }
+  h2 { font-size: var(--step-2); }
+  .map { border-radius: 1.5rem; overflow: hidden; border: 1px solid var(--mist); aspect-ratio: 4 / 5; background: var(--paper-deep); }
+  .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+  @media (max-width: 860px) { .visit { grid-template-columns: 1fr; } .map { aspect-ratio: 1; } }
+</style>

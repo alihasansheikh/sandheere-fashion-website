@@ -1,0 +1,38 @@
+# Designs shown on the collection pages.
+#
+# The entries below are SAMPLES so the site can be previewed before real photos arrive.
+# Replace them with real designs: add a photo to public/designs/ (for example public/designs/SF-FR-001.jpg),
+# then set "image: /designs/SF-FR-001.jpg". Designs without an image show a fabric-style placeholder.
+#
+# Fields:
+#   id         product code customers can quote on WhatsApp (keep it unique)
+#   collection one of: fransawe, hareer, makhmal, aroos, gorgorad, garbasaar, embroidery
+#   name       short description of the colours or print
+#   image      optional photo path
+#   colors     three colours used for the placeholder when there is no photo
+#   pattern    placeholder style: floral, paisley, geometric, border or plain
+#   isNew      true to show a "New" tag
+#   sample     true while this is a placeholder entry (shows "Photo coming soon")
+
+- { id: SF-FR-001, collection: fransawe, name: Rose and gold floral, colors: ['#C8336E', '#F2C6D6', '#E9A93A'], pattern: floral, isNew: true, sample: true }
+- { id: SF-FR-002, collection: fransawe, name: Indigo with saffron blooms, colors: ['#2E2A6B', '#4D47A3', '#E9A93A'], pattern: floral, sample: true }
+- { id: SF-FR-003, collection: fransawe, name: Sky blue paisley, colors: ['#4189DD', '#BFD6F5', '#FFFFFF'], pattern: paisley, isNew: true, sample: true }
+- { id: SF-FR-004, collection: fransawe, name: Emerald and blush, colors: ['#1F7A5C', '#5FB08F', '#F2C6D6'], pattern: floral, sample: true }
+- { id: SF-HR-001, collection: hareer, name: Pearl with blue vines, colors: ['#EEF1F8', '#FFFFFF', '#4189DD'], pattern: paisley, sample: true }
+- { id: SF-HR-002, collection: hareer, name: Coral sunset, colors: ['#E8604C', '#F3A27A', '#FFE3C2'], pattern: geometric, isNew: true, sample: true }
+- { id: SF-HR-003, collection: hareer, name: Lilac garden, colors: ['#9B7BC4', '#D7C8EC', '#C8336E'], pattern: floral, sample: true }
+- { id: SF-MK-001, collection: makhmal, name: Wine velvet with gold, colors: ['#5B1A3A', '#7E2A52', '#E9A93A'], pattern: geometric, sample: true }
+- { id: SF-MK-002, collection: makhmal, name: Midnight velvet, colors: ['#1E1B3A', '#2E2A6B', '#C9922E'], pattern: border, sample: true }
+- { id: SF-MK-003, collection: makhmal, name: Forest velvet, colors: ['#163D33', '#1F5A48', '#E9A93A'], pattern: geometric, isNew: true, sample: true }
+- { id: SF-AR-001, collection: aroos, name: Ivory and gold bridal, colors: ['#F7EEDB', '#FFFFFF', '#C9922E'], pattern: border, sample: true }
+- { id: SF-AR-002, collection: aroos, name: Blush bridal with handwork, colors: ['#F2C6D6', '#FBE6EE', '#C9922E'], pattern: border, isNew: true, sample: true }
+- { id: SF-AR-003, collection: aroos, name: Red and gold aroos, colors: ['#A3123A', '#C8336E', '#E9A93A'], pattern: border, sample: true }
+- { id: SF-GG-001, collection: gorgorad, name: Navy satin, colors: ['#2E2A6B', '#3A3585', '#4189DD'], pattern: plain, sample: true }
+- { id: SF-GG-002, collection: gorgorad, name: Rose satin, colors: ['#C8336E', '#D9578A', '#F2C6D6'], pattern: plain, sample: true }
+- { id: SF-GG-003, collection: gorgorad, name: Gold satin, colors: ['#C9922E', '#E9A93A', '#F7EEDB'], pattern: plain, sample: true }
+- { id: SF-GB-001, collection: garbasaar, name: Saffron print, colors: ['#E9A93A', '#F5CD7A', '#C8336E'], pattern: floral, sample: true }
+- { id: SF-GB-002, collection: garbasaar, name: Blue and white print, colors: ['#4189DD', '#FFFFFF', '#2E2A6B'], pattern: paisley, sample: true }
+- { id: SF-GB-003, collection: garbasaar, name: Plain blush, colors: ['#F2C6D6', '#FBE6EE', '#FFFFFF'], pattern: plain, sample: true }
+- { id: SF-EM-001, collection: embroidery, name: Black with gold handwork, colors: ['#1E1B3A', '#2B2850', '#E9A93A'], pattern: border, sample: true }
+- { id: SF-EM-002, collection: embroidery, name: Teal with silver threadwork, colors: ['#11706F', '#2A9897', '#E6E2F2'], pattern: border, isNew: true, sample: true }
+- { id: SF-EM-003, collection: embroidery, name: Fuchsia Eid set, colors: ['#C8336E', '#E05A91', '#E9A93A'], pattern: geometric, sample: true }

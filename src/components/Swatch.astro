@@ -1,0 +1,69 @@
+---
+// Fabric-style placeholder drawn in SVG. Used until real product photos are added,
+// and for the layered "chiffon" panels in the home page hero.
+interface Props {
+  uid: string;
+  colors: readonly string[];
+  pattern: 'floral' | 'paisley' | 'geometric' | 'border' | 'plain';
+  class?: string;
+}
+const { uid, colors, pattern, class: className } = Astro.props;
+const [base, mid, accent] = colors;
+const id = uid.replace(/[^a-zA-Z0-9-]/g, '');
+---
+<svg class={className} viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id={`g-${id}`} x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color={mid} />
+      <stop offset="1" stop-color={base} />
+    </linearGradient>
+    {pattern === 'floral' && (
+      <pattern id={`p-${id}`} width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+        <g fill={accent} opacity="0.85">
+          {[0, 72, 144, 216, 288].map((r) => (
+            <ellipse cx="30" cy="20" rx="5" ry="10" transform={`rotate(${r} 30 30)`} />
+          ))}
+        </g>
+        <circle cx="30" cy="30" r="3.5" fill={base} />
+        <circle cx="0" cy="0" r="2" fill={accent} opacity="0.6" />
+        <circle cx="60" cy="60" r="2" fill={accent} opacity="0.6" />
+      </pattern>
+    )}
+    {pattern === 'paisley' && (
+      <pattern id={`p-${id}`} width="56" height="70" patternUnits="userSpaceOnUse">
+        <path d="M20 58c-12-4-14-22-2-28 9-4 17 4 14 13-2 6-8 7-11 4m11-4c6-10 2-24-6-32" fill="none" stroke={accent} stroke-width="2.4" opacity="0.8" stroke-linecap="round" />
+        <circle cx="46" cy="18" r="2.5" fill={accent} opacity="0.7" />
+      </pattern>
+    )}
+    {pattern === 'geometric' && (
+      <pattern id={`p-${id}`} width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M20 4 36 20 20 36 4 20Z" fill="none" stroke={accent} stroke-width="2" opacity="0.75" />
+        <path d="M20 13 27 20 20 27 13 20Z" fill={accent} opacity="0.55" />
+      </pattern>
+    )}
+    {pattern === 'border' && (
+      <pattern id={`p-${id}`} width="30" height="30" patternUnits="userSpaceOnUse">
+        <circle cx="15" cy="15" r="1.6" fill={accent} opacity="0.55" />
+      </pattern>
+    )}
+  </defs>
+  <rect width="300" height="400" fill={`url(#g-${id})`} />
+  {pattern !== 'plain' && <rect width="300" height="400" fill={`url(#p-${id})`} />}
+  {pattern === 'border' && (
+    <g>
+      <rect y="300" width="300" height="100" fill={accent} opacity="0.22" />
+      <path d={`M0 312 ${Array.from({ length: 16 }, (_, i) => `L${i * 20 + 10} ${i % 2 ? 312 : 296}`).join(' ')} L300 312`} fill="none" stroke={accent} stroke-width="3" />
+      <path d={`M0 330 ${Array.from({ length: 31 }, (_, i) => `L${i * 10} ${i % 2 ? 330 : 340}`).join(' ')}`} fill="none" stroke={accent} stroke-width="2" opacity="0.8" />
+      {Array.from({ length: 10 }, (_, i) => (
+        <path d={`M${i * 30 + 15} 352 l8 12 -8 12 -8 -12Z`} fill={accent} opacity="0.85" />
+      ))}
+    </g>
+  )}
+  {pattern === 'plain' && (
+    <g opacity="0.35" fill="none" stroke={accent} stroke-width="1.2">
+      <path d="M-20 120 C80 80 180 180 320 110" />
+      <path d="M-20 220 C90 170 200 280 320 210" />
+      <path d="M-20 320 C70 280 210 370 320 300" />
+    </g>
+  )}
+</svg>

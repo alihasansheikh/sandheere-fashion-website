@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import Motif from './Motif.astro';
+import Icon from './Icon.astro';
+import { site, nav, whatsappLink } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <Motif tone="dark" />
+  <div class="wrap grid">
+    <div class="brand">
+      <Logo tone="light" />
+      <p>Somali dirac, gorgorad and garbasaar from Souk Somali, Deira. Serving families and wholesale buyers since {site.founded}.</p>
+    </div>
+    <div>
+      <h2>Visit</h2>
+      <p>
+        {site.address.shop}<br />
+        {site.address.area}, {site.address.city}<br />
+        {site.hours.label}
+      </p>
+      <a href={site.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul class="plain">
+        <li><a href={whatsappLink('Salaam Sandheere Fashion, I found you on your website.')} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp {site.phoneDisplay}</a></li>
+        <li><a href={`tel:${site.phone}`}><Icon name="phone" /> Call {site.phoneDisplay}</a></li>
+        <li><a href={site.social.tiktok} target="_blank" rel="noopener"><Icon name="tiktok" /> TikTok @sandheerefashion</a></li>
+      </ul>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Pages</h2>
+      <ul class="plain">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} {site.name}. Trading as {site.legalName}, Dubai.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--indigo); color: var(--paper); margin-top: 0; }
+  .grid {
+    display: grid; gap: 2.5rem;
+    grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr;
+    padding-block: 3.5rem 2.5rem;
+  }
+  .brand p { margin-top: 1.2rem; color: #cfcbe6; max-width: 34ch; }
+  h2 { font-family: var(--font-body); font-size: var(--step-0); font-weight: 700; margin-bottom: 0.9rem; color: var(--saffron); }
+  p { color: #e4e1f2; }
+  a { color: var(--paper); }
+  a:hover { color: var(--saffron); }
+  .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .plain a { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+  .plain a:hover { text-decoration: underline; }
+  .plain :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .legal { border-top: 1px solid rgba(247, 245, 251, 0.15); padding-block: 1.25rem 1.5rem; }
+  .legal p { margin: 0; font-size: var(--step--1); color: #b9b4d8; max-width: none; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>

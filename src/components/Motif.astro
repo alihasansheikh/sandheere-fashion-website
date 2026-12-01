@@ -1,0 +1,22 @@
+---
+// A narrow repeating band of diamonds and stars, a nod to the geometric borders on Somali
+// woven mats and embroidered dirac hems. Used as a divider.
+interface Props { class?: string; tone?: 'light' | 'dark' }
+const { class: className, tone = 'light' } = Astro.props;
+---
+<div class:list={['motif', `motif-${tone}`, className]} role="presentation"></div>
+
+<style>
+  .motif {
+    height: 22px;
+    background-repeat: repeat-x;
+    background-size: 44px 22px;
+    background-position: center;
+  }
+  .motif-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 11h44' stroke='%23e9a93a' stroke-width='1.5'/%3E%3Cpath d='M22 2l9 9-9 9-9-9z' fill='%232e2a6b'/%3E%3Cpath d='M22 7l4 4-4 4-4-4z' fill='%23e9a93a'/%3E%3Ccircle cx='3' cy='11' r='2.2' fill='%23c8336e'/%3E%3Ccircle cx='41' cy='11' r='2.2' fill='%23c8336e'/%3E%3C/svg%3E");
+  }
+  .motif-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 11h44' stroke='%23e9a93a' stroke-width='1.5'/%3E%3Cpath d='M22 2l9 9-9 9-9-9z' fill='%23f7f5fb'/%3E%3Cpath d='M22 7l4 4-4 4-4-4z' fill='%23e9a93a'/%3E%3Ccircle cx='3' cy='11' r='2.2' fill='%234189dd'/%3E%3Ccircle cx='41' cy='11' r='2.2' fill='%234189dd'/%3E%3C/svg%3E");
+  }
+</style>

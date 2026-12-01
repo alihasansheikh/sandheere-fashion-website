@@ -1,0 +1,86 @@
+# Each collection gets its own page at /collections/<id>/
+# "order" sets the position on the Collections page. "priceFrom" is the lowest retail price in AED.
+- id: fransawe
+  name: Fransawe
+  order: 1
+  summary: Dirac in original Fransawe chiffon, grade 1 and grade 2.
+  description: >-
+    We stock original Fransawe chiffon dirac
+    in two grades, grade 1 and grade 2, with new prints arriving twice a week. Buy the dirac alone or
+    as a set with a matching gorgorad and garbasaar.
+  fabric: Fransawe chiffon
+  priceFrom: 60
+  palette: ['#C8336E', '#E9A93A', '#2E2A6B']
+  pattern: floral
+
+- id: hareer
+  name: Hareer
+  order: 2
+  summary: Smooth, light hareer with a soft sheen, for everyday wear and visits.
+  description: >-
+    Hareer is light and smooth with a gentle sheen. It drapes well and is comfortable for long days,
+    which makes it a favourite for everyday wear, family visits and gatherings.
+  fabric: Hareer
+  priceFrom: 60
+  palette: ['#4189DD', '#F2C6D6', '#2E2A6B']
+  pattern: paisley
+
+- id: makhmal
+  name: Makhmal
+  order: 3
+  summary: Rich makhmal velvet dirac for evenings, weddings and cooler months.
+  description: >-
+    Makhmal is our velvet dirac. It has a deep colour and a weight that suits evenings, wedding guests
+    and cooler weather.
+  fabric: Makhmal velvet
+  priceFrom: 60
+  palette: ['#5B1A3A', '#E9A93A', '#1E1B3A']
+  pattern: geometric
+
+- id: aroos
+  name: Aroos dirac
+  order: 4
+  summary: Bridal dirac with handwork and embroidery, from AED 900.
+  description: >-
+    Aroos dirac is made for the bride. These pieces carry handwork and embroidery, and we can tailor a
+    design for your wedding. Bridal dirac starts from AED 900 and goes up to AED 1,700.
+  fabric: Chiffon and makhmal with handwork
+  priceFrom: 900
+  palette: ['#F4E4C1', '#C9922E', '#C8336E']
+  pattern: border
+
+- id: gorgorad
+  name: Gorgorad
+  order: 5
+  summary: Underskirts to wear under your dirac, sold alone or with a set.
+  description: >-
+    Gorgorad is the underskirt worn beneath a dirac. Choose one to match a dirac from the shop, or buy
+    it on its own.
+  fabric: Satin and cotton blends
+  priceFrom: 60
+  palette: ['#2E2A6B', '#4189DD', '#E6E2F2']
+  pattern: plain
+
+- id: garbasaar
+  name: Garbasaar
+  order: 6
+  summary: Light shawls to complete the look, in prints and plain colours.
+  description: >-
+    Garbasaar is the shawl worn over the shoulders or head. We stock printed and plain garbasaar to
+    match our dirac, or to wear with your own.
+  fabric: Chiffon
+  priceFrom: 60
+  palette: ['#E9A93A', '#C8336E', '#F7F5FB']
+  pattern: floral
+
+- id: embroidery
+  name: Handwork and embroidery
+  order: 7
+  summary: Dirac with handwork and embroidered details for special occasions.
+  description: >-
+    For Eid, weddings and special days, these dirac carry handwork and embroidery. We also take custom
+    tailoring orders. Tell us the colour and design you have in mind.
+  fabric: Chiffon, hareer and makhmal
+  priceFrom: 60
+  palette: ['#1E1B3A', '#E9A93A', '#C8336E']
+  pattern: border

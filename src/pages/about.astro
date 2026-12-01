@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Swatch from '../components/Swatch.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+---
+<Base title="Our story" description={`Sandheere Fashion has sold Somali dirac in Souk Somali, Deira, since ${site.founded}. Founded by ${site.founder}.`}>
+  <section class="wrap page-head story-head">
+    <div>
+      <h1>Our story</h1>
+      <p>
+        Sandheere Fashion began in {site.founded}, when {site.founder} opened a dirac shop in Souk Somali, in the old
+        trading streets of Al Ras, Deira. More than twenty years later, the shop is still in the same souk, run by
+        {' '}{site.owner}.
+      </p>
+    </div>
+    <div class="arch" aria-hidden="true"><Swatch uid="story" colors={['#5B1A3A', '#C8336E', '#E9A93A']} pattern="border" /></div>
+  </section>
+
+  <section class="wrap section prose">
+    <p class="big">
+      We believe every woman deserves a dirac that feels elegant, lasts, and looks like no one else's. That is why we
+      keep adding new prints, twice a week, and keep our prices fair.
+    </p>
+
+    <h2>What makes us different</h2>
+    <dl class="values">
+      <div><dt>Designs you won't see everywhere</dt><dd>Prints inspired by Somali culture, with fresh patterns arriving every week.</dd></div>
+      <div><dt>Fabrics chosen with care</dt><dd>Original Fransawe chiffon, hareer and makhmal, picked for comfort and durability.</dd></div>
+      <div><dt>Fair prices</dt><dd>Dirac that looks luxurious, at prices that make sense for families and for resellers.</dd></div>
+      <div><dt>Real variety</dt><dd>More than 250 designs in the shop, for everyday wear, Eid, weddings and the aroos itself.</dd></div>
+      <div><dt>Honest service</dt><dd>We build trust the simple way, with honest advice and products that match what we promise.</dd></div>
+      <div><dt>Made for you</dt><dd>Want a different colour or a tailored piece? We take custom orders.</dd></div>
+    </dl>
+
+    <h2>Who we serve</h2>
+    <p>
+      Families in Dubai visit the shop in person. Customers abroad order on WhatsApp, and shop owners in Kenya, Somalia,
+      Ethiopia, Tanzania, the UK, the US, Canada, Australia and West Africa buy from us wholesale.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-whatsapp" href={whatsappLink('Salaam Sandheere Fashion, I read your story on the website.')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Say salaam on WhatsApp</a>
+      <a class="btn btn-ghost" href="/visit/">Visit the shop</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .story-head { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: clamp(2rem, 5vw, 4rem); align-items: end; }
+  .story-head h1 { color: var(--indigo); }
+  .arch { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); overflow: hidden; max-width: 16rem; justify-self: end; width: 100%; }
+  .arch :global(svg) { width: 100%; height: 100%; }
+  .prose { padding-top: 1rem; }
+  .big { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.3; color: var(--indigo); max-width: 36ch; }
+  .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 5vw, 4rem); margin: 1rem 0 0; }
+  .values div { padding: 1.1rem 0; border-top: 1px solid var(--mist); }
+  .values dt { font-weight: 700; color: var(--rose); margin-bottom: 0.25rem; }
+  .values dd { margin: 0; color: var(--ink-soft); }
+  .btn-row { margin-top: 2rem; }
+  @media (max-width: 720px) {
+    .story-head, .values { grid-template-columns: 1fr; }
+    .arch { display: none; }
+  }
+</style>

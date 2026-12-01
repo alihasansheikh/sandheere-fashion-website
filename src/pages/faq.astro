@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { faq } from '../data/faq';
+import { whatsappLink } from '../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<Base title="Questions and answers" description="Ordering, shipping, payment, sizes, returns and wholesale at Sandheere Fashion, Dubai." jsonLd={schema}>
+  <section class="wrap page-head">
+    <h1>Questions and answers</h1>
+    <p>The things customers ask us most. Anything else, ask us on WhatsApp.</p>
+  </section>
+  <section class="wrap section faq">
+    {faq.map((item, i) => (
+      <details open={i === 0}>
+        <summary><h2>{item.q}</h2></summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+    <a class="btn btn-whatsapp ask" href={whatsappLink('Salaam, I have a question: ')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ask us a question</a>
+  </section>
+</Base>
+
+<style>
+  .page-head h1 { color: var(--indigo); }
+  .faq { padding-top: 0; max-width: 48rem; margin-inline: auto; margin-left: max(var(--gutter), calc((100% - var(--max)) / 2)); }
+  details { border-top: 1px solid var(--mist); }
+  details:last-of-type { border-bottom: 1px solid var(--mist); }
+  summary { cursor: pointer; list-style: none; padding: 1.2rem 2.5rem 1.2rem 0; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ''; position: absolute; right: 0.4rem; top: 50%; width: 0.7rem; height: 0.7rem;
+    border-right: 2px solid var(--rose); border-bottom: 2px solid var(--rose);
+    transform: translateY(-70%) rotate(45deg); transition: transform 0.2s ease;
+  }
+  details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  summary h2 { font-size: var(--step-1); margin: 0; color: var(--indigo); }
+  summary:hover h2 { color: var(--rose); }
+  details p { padding-bottom: 1.2rem; margin: 0; color: var(--ink-soft); }
+  .ask { margin-top: 2.5rem; }
+  @media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
+</style>

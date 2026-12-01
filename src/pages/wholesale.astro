@@ -1,0 +1,196 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Motif from '../components/Motif.astro';
+import { site, whatsappLink } from '../data/site';
+
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const waList = whatsappLink('Salaam, I would like your wholesale price list and catalogue. I am buying for a shop in: ');
+---
+<Base
+  title="Wholesale Somali dirac from Dubai"
+  description={`Wholesale dirac, gorgorad and garbasaar from Sandheere Fashion, Dubai. Minimum ${site.wholesale.moq} pieces, mixed designs, air or sea cargo to Africa, Europe, the Gulf and North America.`}
+>
+  <section class="wrap page-head">
+    <h1>Wholesale</h1>
+    <p>
+      We supply dirac shops and resellers around the world from our shop in Souk Somali. Mix any designs and colours,
+      start from {site.wholesale.moq} pieces, and we pack and ship by cargo to your country.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-whatsapp" href={waList} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ask for the price list and catalogue</a>
+      <a class="btn btn-ghost" href="#enquiry">Send an enquiry</a>
+    </div>
+  </section>
+
+  <section class="wrap section terms-section" aria-labelledby="terms-title">
+    <h2 id="terms-title">Wholesale terms</h2>
+    <dl class="terms">
+      <div><dt>Minimum order</dt><dd>{site.wholesale.moq} pieces. Mix designs and colours in one order.</dd></div>
+      <div><dt>Prices</dt><dd>Pieces start from AED 60 and the price goes down as your quantity goes up. We share wholesale prices with buyers directly on WhatsApp.</dd></div>
+      <div><dt>Payment</dt><dd>Pay a deposit to confirm your order. Pay the balance when the order is packed and ready to ship.</dd></div>
+      <div><dt>Air cargo</dt><dd>About {site.wholesale.air} to arrive.</dd></div>
+      <div><dt>Sea cargo</dt><dd>About {site.wholesale.sea} to arrive, at a lower cost for large orders.</dd></div>
+      <div><dt>Packing</dt><dd>Packed in cartons. We can also hand your order to your own cargo agent in Dubai.</dd></div>
+      <div><dt>New designs</dt><dd>New prints arrive twice a week. Ask us for the latest photos before you order.</dd></div>
+      <div><dt>Catalogue</dt><dd>We send our PDF catalogue on WhatsApp.</dd></div>
+    </dl>
+  </section>
+
+  <section class="process" aria-labelledby="process-title">
+    <Motif tone="dark" />
+    <div class="wrap section">
+      <h2 id="process-title">How a wholesale order works</h2>
+      <ol class="steps">
+        <li><h3>Send your list</h3><p>Tell us the designs, colours and quantities you want, and which country you are shipping to.</p></li>
+        <li><h3>Get your price and pay the deposit</h3><p>We confirm the price for your quantity. Your deposit reserves the stock.</p></li>
+        <li><h3>We prepare and pack</h3><p>We gather your designs and pack your order in cartons.</p></li>
+        <li><h3>Pay the balance and ship</h3><p>Once the balance is paid, we send it by air or sea cargo, or to your own agent.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section countries" aria-labelledby="countries-title">
+    <h2 id="countries-title">Where our buyers are</h2>
+    <p>We ship regularly to buyers in:</p>
+    <ul class="chips">
+      {site.wholesale.countries.map((c) => <li>{c}</li>)}
+    </ul>
+    <p class="small">Don't see your country? Ask us. If cargo goes there, we can usually ship.</p>
+  </section>
+
+  <section class="enquiry-section" id="enquiry" aria-labelledby="enquiry-title">
+    <div class="wrap section enquiry-grid">
+      <div>
+        <h2 id="enquiry-title">Send a wholesale enquiry</h2>
+        <p>Fill this in and press the button. It opens WhatsApp with your enquiry written out, ready to send to us.</p>
+        <p class="small">No WhatsApp? Call us on <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p>
+      </div>
+
+      <form class="enquiry" data-wa={site.whatsapp} novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-business">Shop or business name <span class="opt">(optional)</span></label>
+          <input id="f-business" name="business" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="f-country">Country and city</label>
+          <input id="f-country" name="country" autocomplete="country-name" required />
+        </div>
+        <fieldset class="field">
+          <legend>What are you interested in?</legend>
+          <div class="checks">
+            {categories.map((c) => (
+              <label class="check"><input type="checkbox" name="collections" value={c.data.name} /> {c.data.name}</label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-qty">Roughly how many pieces?</label>
+          <select id="f-qty" name="quantity">
+            <option>10 to 50 pieces</option>
+            <option>50 to 200 pieces</option>
+            <option>200 to 500 pieces</option>
+            <option>More than 500 pieces</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>Shipping</legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="shipping" value="Air cargo" checked /> Air cargo</label>
+            <label class="check"><input type="radio" name="shipping" value="Sea cargo" /> Sea cargo</label>
+            <label class="check"><input type="radio" name="shipping" value="My own cargo agent" /> My own agent</label>
+            <label class="check"><input type="radio" name="shipping" value="Not sure yet" /> Not sure</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-msg">Anything else? <span class="opt">(optional)</span></label>
+          <textarea id="f-msg" name="message" rows="3" placeholder="Design codes, colours, or when you need the order"></textarea>
+        </div>
+        <p class="error" role="alert" hidden>Please add your name and your country so we know where to ship.</p>
+        <button class="btn btn-whatsapp" type="submit"><Icon name="whatsapp" /> Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.enquiry');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const country = String(data.get('country') ?? '').trim();
+    const error = form.querySelector<HTMLElement>('.error');
+    if (!name || !country) {
+      if (error) error.hidden = false;
+      (form.querySelector<HTMLInputElement>(!name ? '#f-name' : '#f-country'))?.focus();
+      return;
+    }
+    if (error) error.hidden = true;
+    const business = String(data.get('business') ?? '').trim();
+    const picks = data.getAll('collections').map(String);
+    const message = String(data.get('message') ?? '').trim();
+    const lines = [
+      'Salaam Sandheere Fashion, I have a wholesale enquiry.',
+      `Name: ${name}`,
+      business && `Business: ${business}`,
+      `Country: ${country}`,
+      `Interested in: ${picks.length ? picks.join(', ') : 'Not sure yet, please send the catalogue'}`,
+      `Quantity: ${data.get('quantity')}`,
+      `Shipping: ${data.get('shipping')}`,
+      message && `Notes: ${message}`,
+    ].filter(Boolean);
+    const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .page-head .btn-row { margin-top: 1.5rem; }
+  .terms-section { padding-top: 1rem; }
+  .terms { margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: clamp(2rem, 5vw, 4rem); }
+  .terms div { padding: 1.1rem 0; border-top: 1px solid var(--mist); }
+  .terms dt { font-weight: 700; color: var(--rose); margin-bottom: 0.25rem; }
+  .terms dd { margin: 0; }
+
+  .process { background: var(--indigo); color: var(--paper); }
+  .process h2 { color: var(--white); }
+  .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .steps li { counter-increment: step; border-top: 2px solid var(--saffron); padding-top: 1.2rem; }
+  .steps li::before { content: counter(step); font-family: var(--font-display); font-size: var(--step-3); color: var(--saffron); line-height: 1; display: block; margin-bottom: 0.8rem; }
+  .steps h3 { color: var(--white); }
+  .steps p { color: #dcd8ef; }
+
+  .chips { list-style: none; padding: 0; margin: 1rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips li { padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--white); border: 1px solid var(--mist); }
+  .small { font-size: var(--step--1); color: var(--ink-soft); }
+
+  .enquiry-section { background: var(--paper-deep); }
+  .enquiry-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .enquiry { background: var(--white); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--mist); display: grid; gap: 1.2rem; }
+  .field { display: grid; gap: 0.4rem; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .field label, .field legend { font-weight: 600; padding: 0; }
+  .opt { font-weight: 400; color: var(--ink-soft); }
+  input:not([type='checkbox']):not([type='radio']), select, textarea {
+    font: inherit; color: inherit; width: 100%;
+    padding: 0.7rem 0.85rem; border: 1.5px solid var(--mist); border-radius: 0.7rem; background: var(--paper);
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(65, 137, 221, 0.25); }
+  .checks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .check { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 400 !important; padding: 0.45rem 0.8rem; border: 1.5px solid var(--mist); border-radius: 999px; cursor: pointer; }
+  .check:has(input:checked) { border-color: var(--indigo); background: var(--paper-deep); }
+  .check input { accent-color: var(--indigo); }
+  .error { color: #b3123f; font-weight: 600; margin: 0; }
+  .enquiry button { justify-self: start; }
+
+  @media (max-width: 900px) {
+    .terms, .enquiry-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,76 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, whatsappLink } from '../data/site';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const wa = whatsappLink('Salaam Sandheere Fashion, I found you on your website.');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="home" aria-label="Sandheere Fashion home"><Logo /></a>
+
+    <nav aria-label="Main" class="desktop-nav">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn-whatsapp head-cta" href={wa} target="_blank" rel="noopener">
+      <Icon name="whatsapp" /> <span>WhatsApp us</span>
+    </a>
+
+    <details class="mobile-nav">
+      <summary aria-label="Menu"><Icon name="menu" /></summary>
+      <nav aria-label="Main">
+        <ul>
+          {nav.map((item) => (
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--mist);
+  }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 4.5rem; }
+  .home { text-decoration: none; margin-right: auto; }
+  .desktop-nav ul, .mobile-nav ul { list-style: none; margin: 0; padding: 0; }
+  .desktop-nav ul { display: flex; gap: 1.6rem; }
+  .desktop-nav a, .mobile-nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .desktop-nav a:hover { color: var(--rose); }
+  .desktop-nav a[aria-current='page'] { color: var(--rose); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
+  .head-cta { padding: 0.65em 1.1em; font-size: var(--step--1); }
+
+  .mobile-nav { display: none; position: relative; }
+  .mobile-nav summary { list-style: none; cursor: pointer; padding: 0.5rem; border-radius: 0.5rem; color: var(--indigo); }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav summary :global(svg) { width: 1.6rem; height: 1.6rem; }
+  .mobile-nav nav {
+    position: absolute; right: 0; top: calc(100% + 0.6rem);
+    background: var(--white); border: 1px solid var(--mist); border-radius: 0.9rem;
+    box-shadow: 0 18px 40px -18px rgba(46, 42, 107, 0.35);
+    padding: 0.6rem; min-width: 14rem;
+  }
+  .mobile-nav li a { display: block; padding: 0.75rem 0.9rem; border-radius: 0.6rem; }
+  .mobile-nav li a:hover, .mobile-nav li a[aria-current='page'] { background: var(--paper-deep); color: var(--rose); }
+
+  @media (max-width: 960px) {
+    .desktop-nav { display: none; }
+    .mobile-nav { display: block; }
+    .bar { gap: 0.75rem; }
+  }
+  @media (max-width: 480px) {
+    .head-cta span { display: none; }
+    .head-cta { padding: 0.65em; }
+  }
+</style>

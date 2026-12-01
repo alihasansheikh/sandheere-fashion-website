@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description = site.description, image = '/og.png', jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: Somali dirac shop in Deira, Dubai`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL(image, Astro.site ?? site.url).href;
+
+// Business details for Google, shared by every page.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ClothingStore',
+  '@id': `${site.url}/#store`,
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  logo: `${site.url}/favicon.svg`,
+  image: `${site.url}/og.png`,
+  description: site.description,
+  telephone: site.phone,
+  foundingDate: String(site.founded),
+  priceRange: 'AED 60 to AED 1,700',
+  currenciesAccepted: 'AED',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.shop,
+    addressLocality: `${site.address.area}, ${site.address.city}`,
+    addressRegion: 'Dubai',
+    addressCountry: site.address.countryCode,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: site.hours.opens,
+    closes: site.hours.closes,
+  }],
+  sameAs: [site.social.tiktok],
+};
+const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#2e2a6b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <a class="float-wa" href={whatsappLink('Salaam Sandheere Fashion, I found you on your website.')} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+      <Icon name="whatsapp" />
+    </a>
+  </body>
+</html>
+
+<style>
+  .float-wa {
+    position: fixed; right: 1rem; bottom: 1rem; z-index: 60;
+    display: none; place-items: center;
+    width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    background: var(--whatsapp); color: var(--white);
+    box-shadow: 0 10px 24px -8px rgba(31, 157, 85, 0.6);
+  }
+  .float-wa :global(svg) { width: 1.9rem; height: 1.9rem; }
+  .float-wa:hover { color: var(--white); background: #17834a; }
+  @media (max-width: 720px) { .float-wa { display: grid; } }
+</style>

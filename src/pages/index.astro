@@ -1,0 +1,234 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Swatch from '../components/Swatch.astro';
+import Motif from '../components/Motif.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const featured = categories.filter((c) => ['fransawe', 'hareer', 'makhmal', 'aroos'].includes(c.id));
+const more = categories.filter((c) => !featured.includes(c));
+const wa = whatsappLink('Salaam Sandheere Fashion, I found you on your website.');
+const waWholesale = whatsappLink('Salaam, I would like your wholesale price list and catalogue. I am buying for a shop in: ');
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="place"><Icon name="pin" /> Souk Somali, Deira, Dubai</p>
+        <h1>Somali dirac for every day, every Eid and every aroos.</h1>
+        <p class="lede">
+          Fransawe, hareer, makhmal and bridal dirac, with gorgorad and garbasaar to match. Visit our shop in
+          Deira or order on WhatsApp. We ship wholesale orders worldwide.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-whatsapp" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+          <a class="btn btn-ghost" href="/wholesale/">Buy wholesale</a>
+        </div>
+      </div>
+
+      <div class="chiffon" aria-hidden="true">
+        <div class="panel p1"><Swatch uid="hero-1" colors={['#2E2A6B', '#4D47A3', '#E9A93A']} pattern="floral" /></div>
+        <div class="panel p2"><Swatch uid="hero-2" colors={['#C8336E', '#F2C6D6', '#E9A93A']} pattern="paisley" /></div>
+        <div class="panel p3"><Swatch uid="hero-3" colors={['#4189DD', '#BFD6F5', '#FFFFFF']} pattern="border" /></div>
+      </div>
+    </div>
+  </section>
+
+  <Motif />
+
+  <section class="section intro">
+    <div class="wrap">
+      <p class="statement">
+        In Souk Somali since {site.founded}, with more than 250 designs in the shop and new prints arriving twice a week.
+      </p>
+    </div>
+  </section>
+
+  <section class="section collections" aria-labelledby="collections-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="collections-title">Our collections</h2>
+        <a href="/collections/">See all collections</a>
+      </div>
+      <ul class="tiles">
+        {featured.map((c) => (
+          <li>
+            <a href={`/collections/${c.id}/`} class="tile">
+              <div class="arch"><Swatch uid={`tile-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} /></div>
+              <h3>{c.data.name}</h3>
+              <p>{c.data.summary}</p>
+              <span class="from">From AED {c.data.priceFrom.toLocaleString('en-US')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="more">
+        Also in the shop:{' '}
+        {more.map((c, i) => (
+          <>
+            <a href={`/collections/${c.id}/`}>{c.data.name.toLowerCase()}</a>{i < more.length - 2 ? ', ' : i === more.length - 2 ? ' and ' : '.'}
+          </>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <section class="wholesale-band" aria-labelledby="wholesale-title">
+    <div class="wrap band-grid">
+      <div>
+        <h2 id="wholesale-title">Wholesale for shops abroad</h2>
+        <p>
+          Shop owners from Ethiopia, Kenya, Tanzania, the UK, the US, Canada and Australia buy from us.
+          Pick your designs, and we pack and ship them by air or sea cargo.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="/wholesale/">How wholesale works</a>
+          <a class="btn btn-whatsapp" href={waWholesale} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ask for the price list</a>
+        </div>
+      </div>
+      <dl class="terms">
+        <div><dt>Minimum order</dt><dd>{site.wholesale.moq} pieces, and you can mix designs and colours</dd></div>
+        <div><dt>Shipping</dt><dd>Air cargo in {site.wholesale.air}, or sea cargo in {site.wholesale.sea}</dd></div>
+        <div><dt>Payment</dt><dd>A deposit to start, and the balance when your order is packed</dd></div>
+        <div><dt>Prices</dt><dd>Wholesale prices depend on quantity. Message us for the price list.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How to order</h2>
+      <ol class="steps">
+        <li>
+          <h3>Choose your designs</h3>
+          <p>Browse the collections here or on our TikTok, and note the design code.</p>
+        </li>
+        <li>
+          <h3>Message us on WhatsApp</h3>
+          <p>Send the codes and tell us if you want the dirac alone or as a set with gorgorad and garbasaar.</p>
+        </li>
+        <li>
+          <h3>Collect or ship</h3>
+          <p>Pick up from the shop in Deira, or pay by money transfer (hawala) and we send it by cargo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div class="visit-card">
+        <h2 id="visit-title">Visit the shop</h2>
+        <ul class="facts">
+          <li><Icon name="pin" /><span>{site.address.shop}, {site.address.area}, {site.address.city}</span></li>
+          <li><Icon name="clock" /><span>{site.hours.label}</span></li>
+          <li><Icon name="phone" /><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="/visit/">Directions</a>
+        </div>
+      </div>
+      <a class="tiktok-card" href={site.social.tiktok} target="_blank" rel="noopener">
+        <Icon name="tiktok" class="tt" />
+        <span class="tt-title">New arrivals on TikTok</span>
+        <span class="tt-sub">We post new prints as they arrive. Follow @sandheerefashion.</span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .place { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--rose); margin-bottom: 1.2rem; }
+  .place :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .hero h1 { max-width: 14ch; margin-bottom: 1.5rem; color: var(--indigo); }
+  .hero .lede { margin-bottom: 2rem; }
+
+  /* Layered sheer panels: a dirac worn over a gorgorad, with a garbasaar on top. */
+  .chiffon { position: relative; height: clamp(22rem, 30vw + 8rem, 34rem); }
+  .panel {
+    position: absolute; bottom: 0; width: 52%; height: 88%;
+    border-radius: var(--radius-arch); overflow: hidden;
+    transform-origin: top center;
+    box-shadow: 0 30px 60px -30px rgba(46, 42, 107, 0.45);
+  }
+  .panel :global(svg) { width: 100%; height: 100%; }
+  .p1 { left: 0; height: 80%; }
+  .p2 { left: 24%; height: 100%; opacity: 0.86; mix-blend-mode: multiply; }
+  .p3 { left: 48%; height: 72%; opacity: 0.8; mix-blend-mode: multiply; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel { animation: drape 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .p2 { animation-delay: 0.15s; }
+    .p3 { animation-delay: 0.3s; }
+    @keyframes drape {
+      from { transform: translateY(-6%) scaleY(0.92); opacity: 0; }
+    }
+  }
+
+  .intro { padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .statement { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.2; max-width: 30ch; color: var(--indigo); margin: 0; }
+
+  .collections { padding-top: 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .head h2 { margin: 0; }
+  .head a { font-weight: 600; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 2rem); }
+  .tile { display: block; color: inherit; text-decoration: none; }
+  .arch { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); overflow: hidden; margin-bottom: 1rem; }
+  .arch :global(svg) { width: 100%; height: 100%; transition: transform 0.6s ease; }
+  .tile:hover .arch :global(svg) { transform: scale(1.04); }
+  .tile h3 { font-size: var(--step-2); margin-bottom: 0.3rem; color: var(--indigo); }
+  .tile:hover h3 { color: var(--rose); }
+  .tile p { color: var(--ink-soft); font-size: var(--step--1); margin-bottom: 0.5rem; }
+  .from { font-weight: 700; font-size: var(--step--1); color: var(--rose); }
+  .more { margin-top: 2rem; color: var(--ink-soft); }
+
+  .wholesale-band { background: var(--indigo); color: var(--paper); padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); }
+  .band-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .wholesale-band h2 { color: var(--white); }
+  .wholesale-band p { color: #dcd8ef; margin-bottom: 2rem; }
+  .btn-light { background: var(--paper); color: var(--indigo); }
+  .btn-light:hover { background: var(--saffron); color: var(--ink); }
+  .terms { margin: 0; display: grid; gap: 0; }
+  .terms div { padding: 1.1rem 0; border-top: 1px solid rgba(247, 245, 251, 0.2); }
+  .terms div:last-child { border-bottom: 1px solid rgba(247, 245, 251, 0.2); }
+  .terms dt { font-weight: 700; color: var(--saffron); margin-bottom: 0.2rem; }
+  .terms dd { margin: 0; color: var(--paper); }
+
+  .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+  .steps li { counter-increment: step; border-top: 2px solid var(--indigo); padding-top: 1.2rem; }
+  .steps li::before { content: counter(step); font-family: var(--font-display); font-size: var(--step-3); color: var(--rose); line-height: 1; display: block; margin-bottom: 0.8rem; }
+  .steps p { color: var(--ink-soft); }
+
+  .visit { padding-top: 0; }
+  .visit-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1rem, 2vw, 2rem); }
+  .visit-card { background: var(--white); border: 1px solid var(--mist); border-radius: 1.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .facts { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.8rem; }
+  .facts li { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .facts :global(svg) { width: 1.3rem; height: 1.3rem; flex: none; margin-top: 0.2rem; color: var(--rose); }
+  .tiktok-card {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem;
+    border-radius: 1.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); min-height: 16rem;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(233, 169, 58, 0.55), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(65, 137, 221, 0.6), transparent 50%),
+      var(--rose);
+    color: var(--white); text-decoration: none;
+  }
+  .tiktok-card:hover { color: var(--white); }
+  .tiktok-card :global(.tt) { width: 2.4rem; height: 2.4rem; margin-bottom: auto; }
+  .tt-title { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; }
+  .tt-sub { opacity: 0.92; }
+  .tiktok-card:hover .tt-title { text-decoration: underline; text-underline-offset: 0.15em; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .band-grid, .visit-grid { grid-template-columns: 1fr; }
+    .chiffon { height: 20rem; max-width: 28rem; }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
