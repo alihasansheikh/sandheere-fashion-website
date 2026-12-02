@@ -51,19 +51,25 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
         </li>
       ))}
     </ul>
+    <div class="rail-dots" data-dots aria-hidden="true">
+      {categories.map(() => <span class="rail-dot"></span>)}
+    </div>
   </section>
 
   {newDesigns.length > 0 && (
-    <section class="section new-in" aria-labelledby="new-title">
+    <section class="section new-in" aria-labelledby="new-title" data-rail-root>
       <div class="wrap">
         <div class="head">
           <h2 id="new-title">New in the shop</h2>
           <a href="/collections/">See all designs</a>
         </div>
-        <div class="designs" data-swipe>
+        <div class="designs" data-rail>
           {newDesigns.map((d) => (
             <DesignCard code={d.id} name={d.data.name} collectionName={names[d.data.collection]} image={d.data.image} colors={d.data.colors} pattern={d.data.pattern} isNew={d.data.isNew} sample={d.data.sample} />
           ))}
+        </div>
+        <div class="rail-dots dots-mobile" data-dots aria-hidden="true">
+          {newDesigns.map(() => <span class="rail-dot"></span>)}
         </div>
       </div>
     </section>
@@ -149,16 +155,28 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
 <script>
   document.querySelectorAll<HTMLElement>('[data-rail-root]').forEach((root) => {
     const rail = root.querySelector<HTMLElement>('[data-rail]');
+    if (!rail) return;
+    const items = [...rail.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dots] > *')];
     const prev = root.querySelector<HTMLButtonElement>('[data-rail-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-rail-next]');
-    if (!rail || !prev || !next) return;
-    const step = () => (rail.querySelector('li')?.getBoundingClientRect().width ?? 240) + 24;
+    const step = () => (items[0]?.getBoundingClientRect().width ?? 240) + 24;
+
     const update = () => {
-      prev.disabled = rail.scrollLeft <= 4;
-      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      if (prev) prev.disabled = rail.scrollLeft <= 4;
+      if (next) next.disabled = atEnd;
+      // The active dot is the first card whose left edge is at or past the rail's start.
+      const pad = parseFloat(getComputedStyle(rail).scrollPaddingLeft);
+      const start = rail.getBoundingClientRect().left + (Number.isFinite(pad) ? pad : 0);
+      let active = items.findIndex((item) => item.getBoundingClientRect().left >= start - 8);
+      if (atEnd) active = items.length - 1;
+      if (active < 0) active = 0;
+      dots.forEach((dot, i) => dot.classList.toggle('on', i === active));
     };
-    prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+
+    prev?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
     rail.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
@@ -202,6 +220,11 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
   }
   .rail::-webkit-scrollbar { display: none; }
   .rail li { scroll-snap-align: start; }
+  .rail-dots { display: flex; justify-content: center; gap: 0.45rem; margin-top: 1.25rem; }
+  .rail-dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--line); transition: width 0.25s ease, background-color 0.25s ease; }
+  .rail-dot.on { width: 1.6rem; background: var(--gold); }
+  .dots-mobile { display: none; }
+  @media (prefers-reduced-motion: reduce) { .rail-dot { transition: none; } }
   .tile { display: block; color: inherit; text-decoration: none; }
   .arch { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); overflow: hidden; margin-bottom: 1rem; box-shadow: 0 0 0 1.5px var(--gold-deep); }
   .arch :global(svg) { width: 100%; height: 100%; transition: transform 0.6s ease; }
@@ -255,6 +278,7 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
     }
     .designs::-webkit-scrollbar { display: none; }
     .designs > :global(*) { scroll-snap-align: start; }
+    .dots-mobile { display: flex; }
     .steps { grid-template-columns: 1fr; }
   }
 </style>
