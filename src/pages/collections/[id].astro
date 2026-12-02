@@ -12,9 +12,10 @@ export async function getStaticPaths() {
 interface Props { category: CollectionEntry<'categories'> }
 const { category } = Astro.props;
 const designs = (await getCollection('designs'))
-  .filter((d) => d.data.collection === category.id)
-  .sort((a, b) => Number(b.data.isNew) - Number(a.data.isNew) || a.id.localeCompare(b.id));
+  .filter((d) => d.data.collection === category.id || d.data.alsoIn.includes(category.id))
+  .sort((a, b) => Number(b.data.isNew) - Number(a.data.isNew) || Number(a.data.collection !== category.id) - Number(b.data.collection !== category.id) || a.id.localeCompare(b.id));
 const all = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const names = Object.fromEntries(all.map((c) => [c.id, c.data.name]));
 const ask = whatsappLink(`Salaam, please send me the latest ${category.data.name} designs and prices.`);
 
 const breadcrumb = {
@@ -53,7 +54,7 @@ const breadcrumb = {
           <DesignCard
             code={d.id}
             name={d.data.name}
-            collectionName={category.data.name}
+            collectionName={names[d.data.collection]}
             image={d.data.image}
             colors={d.data.colors}
             pattern={d.data.pattern}
@@ -63,7 +64,7 @@ const breadcrumb = {
         ))}
       </div>
     ) : (
-      <p>New designs for this collection arrive twice a week. Message us on WhatsApp to see what's in the shop today.</p>
+      <p class="empty">Photos for this collection are coming soon. Message us on WhatsApp and we'll send you today's designs.</p>
     )}
     <p class="note">We add new prints twice a week, faster than we can photograph them. For everything in the shop today, message us on WhatsApp or see our <a href={site.social.tiktok} target="_blank" rel="noopener">TikTok</a>.</p>
   </section>

@@ -1,5 +1,6 @@
 # Each collection gets its own page at /collections/<id>/
 # "order" sets the position on the Collections page. "priceFrom" is the lowest retail price in AED.
+# "cover" is an optional photo for the collection tile; without one, a fabric-style pattern is drawn.
 - id: fransawe
   name: Fransawe
   order: 1
@@ -10,6 +11,7 @@
     as a set with a matching gorgorad and garbasaar.
   fabric: Fransawe chiffon
   priceFrom: 60
+  cover: /designs/SF-FR-001-sm.jpg
   palette: ['#8E1452', '#C2266E', '#E8C27A']
   pattern: floral
 
@@ -22,6 +24,7 @@
     which makes it a favourite for everyday wear, family visits and gatherings.
   fabric: Hareer
   priceFrom: 60
+  cover: /designs/SF-HR-005-sm.jpg
   palette: ['#3C1A6E', '#6B3FA0', '#E8C27A']
   pattern: paisley
 
@@ -34,6 +37,7 @@
     and cooler weather.
   fabric: Makhmal velvet
   priceFrom: 60
+  cover: /designs/SF-MK-001-sm.jpg
   palette: ['#0F4F4A', '#1C7A6F', '#E8C27A']
   pattern: geometric
 
@@ -58,6 +62,7 @@
     today.
   fabric: Chiffon and hareer
   priceFrom: 60
+  cover: /designs/SF-HR-003-sm.jpg
   palette: ['#7A1E1E', '#B8402F', '#E8C27A']
   pattern: paisley
 
@@ -106,5 +111,6 @@
     tailoring orders. Tell us the colour and design you have in mind.
   fabric: Chiffon, hareer and makhmal
   priceFrom: 60
+  cover: /designs/SF-MH-002-sm.jpg
   palette: ['#1A0716', '#3A1233', '#E2B866']
   pattern: border

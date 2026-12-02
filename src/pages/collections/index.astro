@@ -2,10 +2,11 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Swatch from '../../components/Swatch.astro';
+import Photo from '../../components/Photo.astro';
 
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
 const designs = await getCollection('designs');
-const count = (id: string) => designs.filter((d) => d.data.collection === id).length;
+const count = (id: string) => designs.filter((d) => d.data.collection === id || d.data.alsoIn.includes(id)).length;
 ---
 <Base title="Collections" description="Fransawe, hareer, makhmal and aroos dirac, plus gorgorad, garbasaar and handwork pieces at Sandheere Fashion in Deira, Dubai.">
   <section class="wrap page-head">
@@ -16,12 +17,12 @@ const count = (id: string) => designs.filter((d) => d.data.collection === id).le
   <section class="wrap section list" aria-label="All collections">
     {categories.map((c, i) => (
       <a href={`/collections/${c.id}/`} class:list={['row', { flip: i % 2 === 1 }]}>
-        <div class="arch"><Swatch uid={`col-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} /></div>
+        <div class="arch">{c.data.cover ? <Photo src={c.data.cover} alt="" sizes="16rem" /> : <Swatch uid={`col-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} />}</div>
         <div class="text">
           <h2>{c.data.name}</h2>
           <p>{c.data.summary}</p>
           <p class="facts">{c.data.fabric}. From AED {c.data.priceFrom.toLocaleString('en-US')}.</p>
-          <span class="go">View {count(c.id)} designs</span>
+          <span class="go">{count(c.id) > 0 ? `View ${count(c.id)} designs` : 'Ask for today’s designs'}</span>
         </div>
       </a>
     ))}
@@ -37,7 +38,7 @@ const count = (id: string) => designs.filter((d) => d.data.collection === id).le
   }
   .row:last-child { border-bottom: 0; }
   .arch { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); overflow: hidden; box-shadow: 0 0 0 1.5px var(--gold-deep); }
-  .arch :global(svg) { width: 100%; height: 100%; }
+  .arch :global(svg), .arch :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   h2 { color: var(--heading); margin-bottom: 0.4rem; }
   .row:hover h2 { color: var(--gold); }
   .text p { color: var(--text-soft); font-size: var(--step-1); line-height: 1.5; }

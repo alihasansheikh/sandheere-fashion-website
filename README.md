@@ -36,19 +36,19 @@ npm run build    # outputs the static site to dist/
 
 ### Add a new design
 
-1. Save the photo in `public/designs/`, named by its code, for example `public/designs/SF-FR-005.jpg`.
-   Portrait photos (3:4) look best. Keep each under about 300 KB.
+1. Save the photo in `public/designs/` twice, named by its code: `SF-FR-005.jpg` about 800px wide and
+   `SF-FR-005-sm.jpg` about 440px wide. Tall portrait photos (like the shop's display-stand photos) look best.
 2. Add a line to `src/content/designs.yaml`:
 
    ```yaml
-   - { id: SF-FR-005, collection: fransawe, name: Gold and green floral, image: /designs/SF-FR-005.jpg, colors: ['#1F7A5C', '#5FB08F', '#E9A93A'], pattern: floral, isNew: true }
+   - { id: SF-FR-005, collection: fransawe, alsoIn: [baa], name: Gold and green floral, image: /designs/SF-FR-005.jpg, isNew: true }
    ```
 
 3. Commit and push. The host rebuilds the site automatically.
 
-The current entries in `designs.yaml` are **samples** (`sample: true`) so the site can be previewed before real photos arrive. Delete or replace them once real photos are in.
 
-Design codes follow `SF-<range>-<number>`: FR Fransawe, HR Hareer, MK Makhmal, AR Aroos, GG Gorgorad, GB Garbasaar, EM Handwork and embroidery.
+Design codes follow `SF-<range>-<number>`: FR Fransawe, HR Hareer, MK Makhmal, MH Makhmal with handwork, AR Aroos, GG Gorgorad, GB Garbasaar.
+A design can appear in more than one collection with `alsoIn` (all current photos are full baa, so they also show under Half baa and full baa).
 
 ## Search engines
 

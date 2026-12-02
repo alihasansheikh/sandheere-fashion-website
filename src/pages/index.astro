@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Swatch from '../components/Swatch.astro';
+import Photo from '../components/Photo.astro';
 import HeroSlider from '../components/HeroSlider.astro';
 import DesignCard from '../components/DesignCard.astro';
 import Mandala from '../components/Mandala.astro';
@@ -11,7 +12,7 @@ import { site, whatsappLink } from '../data/site';
 
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
 const names = Object.fromEntries(categories.map((c) => [c.id, c.data.name]));
-const newDesigns = (await getCollection('designs')).filter((d) => d.data.isNew).slice(0, 4);
+const newDesigns = (await getCollection('designs')).filter((d) => d.data.featured).slice(0, 4);
 const wa = whatsappLink('Salaam Sandheere Fashion, I found you on your website.');
 const waWholesale = whatsappLink('Salaam, I would like your wholesale price list and catalogue. I am buying for a shop in: ');
 ---
@@ -43,7 +44,7 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
       {categories.map((c) => (
         <li>
           <a href={`/collections/${c.id}/`} class="tile">
-            <div class="arch"><Swatch uid={`tile-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} /></div>
+            <div class="arch">{c.data.cover ? <Photo src={c.data.cover} alt="" sizes="(max-width: 900px) 62vw, 17rem" /> : <Swatch uid={`tile-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} />}</div>
             <h3>{c.data.name}</h3>
             <p>{c.data.summary}</p>
             <span class="from">From AED {c.data.priceFrom.toLocaleString('en-US')}</span>
@@ -60,7 +61,7 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
     <section class="section new-in" aria-labelledby="new-title" data-rail-root>
       <div class="wrap">
         <div class="head">
-          <h2 id="new-title">New in the shop</h2>
+          <h2 id="new-title">Featured designs</h2>
           <a href="/collections/">See all designs</a>
         </div>
         <div class="designs" data-rail>
@@ -226,9 +227,9 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
   .dots-mobile { display: none; }
   @media (prefers-reduced-motion: reduce) { .rail-dot { transition: none; } }
   .tile { display: block; color: inherit; text-decoration: none; }
-  .arch { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); overflow: hidden; margin-bottom: 1rem; box-shadow: 0 0 0 1.5px var(--gold-deep); }
-  .arch :global(svg) { width: 100%; height: 100%; transition: transform 0.6s ease; }
-  .tile:hover .arch :global(svg) { transform: scale(1.04); }
+  .arch { aspect-ratio: 2 / 3; border-radius: var(--radius-arch); overflow: hidden; margin-bottom: 1rem; box-shadow: 0 0 0 1.5px var(--gold-deep); }
+  .arch :global(svg), .arch :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .tile:hover .arch :global(svg), .tile:hover .arch :global(img) { transform: scale(1.04); }
   .tile h3 { font-size: var(--step-2); margin-bottom: 0.3rem; }
   .tile:hover h3 { color: var(--gold); }
   .tile p { color: var(--text-soft); font-size: var(--step--1); margin-bottom: 0.5rem; }

@@ -1,5 +1,6 @@
 ---
 import Swatch from './Swatch.astro';
+import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { whatsappLink } from '../data/site';
 
@@ -19,7 +20,7 @@ const ask = whatsappLink(`Salaam, I'm interested in ${collectionName} design ${c
 <article class="design">
   <div class="frame">
     {image ? (
-      <img src={image} alt={`${collectionName}: ${name}`} loading="lazy" decoding="async" width="600" height="800" />
+      <Photo src={image} alt={`${collectionName} dirac: ${name}, code ${code}`} />
     ) : (
       <Swatch uid={code} colors={colors} pattern={pattern} class="swatch" />
     )}
@@ -36,12 +37,12 @@ const ask = whatsappLink(`Salaam, I'm interested in ${collectionName} design ${c
 <style>
   .design { display: flex; flex-direction: column; }
   .frame {
-    position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+    position: relative; aspect-ratio: 9 / 16; overflow: hidden;
     border-radius: var(--radius-arch);
     background: var(--bg-raised);
     box-shadow: 0 0 0 1.5px var(--gold-deep);
   }
-  .frame img, .frame :global(.swatch) { width: 100%; height: 100%; object-fit: cover; }
+  .frame :global(img), .frame :global(.swatch) { width: 100%; height: 100%; object-fit: cover; }
   .tag {
     position: absolute; top: 40%; left: 0;
     background: var(--gold); color: var(--bg);

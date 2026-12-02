@@ -1,29 +1,29 @@
 ---
 // Home page hero: three slides (new arrivals, aroos, wholesale), each with a gold-framed arch.
 // Auto-advances every 7 seconds unless the visitor prefers reduced motion, hovers, or focuses it.
-import Swatch from './Swatch.astro';
+import Photo from './Photo.astro';
 import Mandala from './Mandala.astro';
 import Icon from './Icon.astro';
 import { whatsappLink } from '../data/site';
 
 const slides = [
   {
-    label: 'New this week',
+    label: 'Fransawe',
     title: 'Fresh Fransawe prints, arriving twice a week.',
     text: 'Original Fransawe chiffon in grade 1 and grade 2, with gorgorad and garbasaar to match. Ask us what came in today.',
     primary: { href: '/collections/fransawe/', label: 'See Fransawe' },
     wa: { text: 'Salaam, what new Fransawe designs came in this week?', label: 'Ask what’s new' },
     stamp: ['250+', 'designs'],
-    art: { colors: ['#8E1452', '#C2266E', '#E8C27A'], pattern: 'floral' as const },
+    photo: { src: '/designs/SF-FR-001.jpg', alt: 'Amber and gold Fransawe dirac, design SF-FR-001' },
   },
   {
-    label: 'Aroos',
-    title: 'A dirac for the aroos, made to be remembered.',
-    text: 'Bridal dirac with handwork and embroidery, from AED 900. Want your own colours? We tailor to order.',
-    primary: { href: '/collections/aroos/', label: 'See aroos dirac' },
-    wa: { text: 'Salaam, I am looking for an aroos dirac. Can you help me choose or tailor one?', label: 'Plan your aroos dirac' },
-    stamp: ['From', 'AED 900'],
-    art: { colors: ['#F4E4C1', '#FFF6E2', '#B8862F'], pattern: 'border' as const },
+    label: 'Makhmal with handwork',
+    title: 'Rich makhmal, finished with gold handwork.',
+    text: 'Velvet dirac with embroidered borders, for weddings, Eid and evenings. Bridal aroos dirac from AED 900, tailored to order.',
+    primary: { href: '/collections/makhmal/', label: 'See makhmal' },
+    wa: { text: 'Salaam, please send me your latest makhmal designs with handwork.', label: 'Ask for makhmal photos' },
+    stamp: ['Gold', 'handwork'],
+    photo: { src: '/designs/SF-MH-002.jpg', alt: 'Ruby red makhmal dirac with gold handwork, design SF-MH-002' },
   },
   {
     label: 'Wholesale',
@@ -32,7 +32,7 @@ const slides = [
     primary: { href: '/wholesale/', label: 'How wholesale works' },
     wa: { text: 'Salaam, I would like your wholesale price list and catalogue. I am buying for a shop in: ', label: 'Get the price list' },
     stamp: ['From', '10 pieces'],
-    art: { colors: ['#3C1A6E', '#6B3FA0', '#E8C27A'], pattern: 'paisley' as const },
+    photo: { src: '/designs/SF-MH-007.jpg', alt: 'Royal blue striped makhmal dirac with gold, design SF-MH-007' },
   },
 ];
 ---
@@ -51,8 +51,8 @@ const slides = [
               <a class="btn btn-whatsapp" href={whatsappLink(s.wa.text)} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1}><Icon name="whatsapp" /> {s.wa.label}</a>
             </div>
           </div>
-          <div class="frame" aria-hidden="true">
-            <div class="frame-inner"><Swatch uid={`hero-${i}`} colors={s.art.colors} pattern={s.art.pattern} /></div>
+          <div class="frame">
+            <div class="frame-inner"><Photo src={s.photo.src} alt={s.photo.alt} sizes="(max-width: 900px) 17rem, 24rem" eager={i === 0} /></div>
             <span class="stamp">{s.stamp[0]}<br />{s.stamp[1]}</span>
           </div>
         </article>
@@ -143,12 +143,12 @@ const slides = [
   .lede { margin-bottom: 2rem; }
 
   .frame {
-    position: relative; justify-self: center; width: min(100%, 24rem); aspect-ratio: 3 / 4;
+    position: relative; justify-self: center; width: min(100%, 22rem); aspect-ratio: 9 / 16;
     padding: 14px; border: 2px solid var(--gold-deep); border-radius: 999px 999px 1.1rem 1.1rem;
     box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px rgba(226, 184, 102, 0.5), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
   }
   .frame-inner { width: 100%; height: 100%; border-radius: 999px 999px 0.6rem 0.6rem; overflow: hidden; }
-  .frame-inner :global(svg) { width: 100%; height: 100%; }
+  .frame-inner :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .stamp {
     position: absolute; left: -2.2rem; bottom: 2.5rem; width: 7.5rem; height: 7.5rem; border-radius: 50%;
     display: grid; place-items: center; text-align: center;
