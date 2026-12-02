@@ -4,7 +4,7 @@ import { site } from './site';
 export const faq: { q: string; a: string }[] = [
   {
     q: 'How do I order?',
-    a: `Send us the design code or a screenshot on WhatsApp at ${site.phoneDisplay}. We confirm the price and availability, then you collect from the shop or we ship it to you.`,
+    a: `Send us the design code or a screenshot on WhatsApp at ${site.phoneDisplay}. We confirm the price and availability, then you collect from the shop. Wholesale orders can be shipped abroad.`,
   },
   {
     q: 'Do you deliver inside the UAE?',
@@ -12,7 +12,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: 'Do you ship abroad?',
-    a: `Yes. We ship by cargo. Air cargo takes about ${site.wholesale.air}, and sea cargo about ${site.wholesale.sea}. Shipping single pieces costs more per piece than wholesale orders, so ask us for a quote first.`,
+    a: `We ship wholesale orders of ${site.wholesale.moq} pieces or more by cargo. Air cargo takes about ${site.wholesale.air}, and sea cargo about ${site.wholesale.sea}. We don't ship single pieces abroad.`,
   },
   {
     q: 'How do I pay?',
@@ -29,10 +29,6 @@ export const faq: { q: string; a: string }[] = [
   {
     q: 'Do you take custom or tailored orders?',
     a: 'Yes. Tell us the colour, design or tailoring you want, and we will tell you the price and how long it takes.',
-  },
-  {
-    q: 'Can I return or exchange a dirac?',
-    a: 'Yes, within the first week after you receive it. Message us on WhatsApp before sending anything back.',
   },
   {
     q: 'What is the minimum wholesale order?',

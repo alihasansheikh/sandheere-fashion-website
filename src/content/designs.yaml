@@ -6,7 +6,7 @@
 #
 # Fields:
 #   id         product code customers can quote on WhatsApp (keep it unique)
-#   collection one of: fransawe, hareer, makhmal, aroos, gorgorad, garbasaar, embroidery
+#   collection one of: fransawe, hareer, makhmal, aroos, baa, malhees, gorgorad, garbasaar, embroidery
 #   name       short description of the colours or print
 #   image      optional photo path
 #   colors     three colours used for the placeholder when there is no photo

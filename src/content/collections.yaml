@@ -49,9 +49,33 @@
   palette: ['#F4E4C1', '#C9922E', '#C8336E']
   pattern: border
 
+- id: baa
+  name: Half baa and full baa
+  order: 5
+  summary: Half baa and full baa styles, in a range of prints and colours.
+  description: >-
+    We stock both half baa and full baa. Message us on WhatsApp for photos of the designs in the shop
+    today.
+  fabric: Chiffon and hareer
+  priceFrom: 60
+  palette: ['#11706F', '#7CC4BE', '#E9A93A']
+  pattern: paisley
+
+- id: malhees
+  name: Malhees
+  order: 6
+  summary: Malhees in the latest designs, sold alone or with a set.
+  description: >-
+    We stock malhees alongside our dirac. Message us on WhatsApp for photos of the designs in the shop
+    today.
+  fabric: Mixed fabrics
+  priceFrom: 60
+  palette: ['#9B7BC4', '#E6E2F2', '#C8336E']
+  pattern: geometric
+
 - id: gorgorad
   name: Gorgorad
-  order: 5
+  order: 7
   summary: Underskirts to wear under your dirac, sold alone or with a set.
   description: >-
     Gorgorad is the underskirt worn beneath a dirac. Choose one to match a dirac from the shop, or buy
@@ -63,7 +87,7 @@
 
 - id: garbasaar
   name: Garbasaar
-  order: 6
+  order: 8
   summary: Light shawls to complete the look, in prints and plain colours.
   description: >-
     Garbasaar is the shawl worn over the shoulders or head. We stock printed and plain garbasaar to
@@ -75,7 +99,7 @@
 
 - id: embroidery
   name: Handwork and embroidery
-  order: 7
+  order: 9
   summary: Dirac with handwork and embroidered details for special occasions.
   description: >-
     For Eid, weddings and special days, these dirac carry handwork and embroidery. We also take custom

@@ -21,7 +21,7 @@ const shopCollections = defineCollection({
 const designs = defineCollection({
   loader: file('src/content/designs.yaml'),
   schema: z.object({
-    collection: z.enum(['fransawe', 'hareer', 'makhmal', 'aroos', 'gorgorad', 'garbasaar', 'embroidery']),
+    collection: z.enum(['fransawe', 'hareer', 'makhmal', 'aroos', 'baa', 'malhees', 'gorgorad', 'garbasaar', 'embroidery']),
     name: z.string(),
     image: z.string().optional(),
     colors: z.array(z.string()).length(3),
