@@ -9,8 +9,6 @@ import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../data/site';
 
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
-const featured = categories.filter((c) => ['fransawe', 'hareer', 'makhmal', 'aroos'].includes(c.id));
-const more = categories.filter((c) => !featured.includes(c));
 const names = Object.fromEntries(categories.map((c) => [c.id, c.data.name]));
 const newDesigns = (await getCollection('designs')).filter((d) => d.data.isNew).slice(0, 4);
 const wa = whatsappLink('Salaam Sandheere Fashion, I found you on your website.');
@@ -29,33 +27,29 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
     </ul>
   </section>
 
-  <section class="section collections" aria-labelledby="collections-title">
+  <section class="section collections" aria-labelledby="collections-title" data-rail-root>
     <div class="wrap">
       <div class="head">
         <h2 id="collections-title">Our collections</h2>
-        <a href="/collections/">See all collections</a>
+        <div class="head-actions">
+          <a href="/collections/">See all</a>
+          <button type="button" class="rail-btn" data-rail-prev aria-label="Scroll collections back"><Icon name="chevron-left" /></button>
+          <button type="button" class="rail-btn" data-rail-next aria-label="Scroll collections forward"><Icon name="chevron-right" /></button>
+        </div>
       </div>
-      <ul class="tiles">
-        {featured.map((c) => (
-          <li>
-            <a href={`/collections/${c.id}/`} class="tile">
-              <div class="arch"><Swatch uid={`tile-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} /></div>
-              <h3>{c.data.name}</h3>
-              <p>{c.data.summary}</p>
-              <span class="from">From AED {c.data.priceFrom.toLocaleString('en-US')}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="more">
-        Also in the shop:{' '}
-        {more.map((c, i) => (
-          <>
-            <a href={`/collections/${c.id}/`}>{c.data.name.toLowerCase()}</a>{i < more.length - 2 ? ', ' : i === more.length - 2 ? ' and ' : '.'}
-          </>
-        ))}
-      </p>
     </div>
+    <ul class="rail" data-rail>
+      {categories.map((c) => (
+        <li>
+          <a href={`/collections/${c.id}/`} class="tile">
+            <div class="arch"><Swatch uid={`tile-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} /></div>
+            <h3>{c.data.name}</h3>
+            <p>{c.data.summary}</p>
+            <span class="from">From AED {c.data.priceFrom.toLocaleString('en-US')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   {newDesigns.length > 0 && (
@@ -65,7 +59,7 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
           <h2 id="new-title">New in the shop</h2>
           <a href="/collections/">See all designs</a>
         </div>
-        <div class="designs">
+        <div class="designs" data-swipe>
           {newDesigns.map((d) => (
             <DesignCard code={d.id} name={d.data.name} collectionName={names[d.data.collection]} image={d.data.image} colors={d.data.colors} pattern={d.data.pattern} isNew={d.data.isNew} sample={d.data.sample} />
           ))}
@@ -156,6 +150,25 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
   </section>
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rail-root]').forEach((root) => {
+    const rail = root.querySelector<HTMLElement>('[data-rail]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-rail-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-rail-next]');
+    if (!rail || !prev || !next) return;
+    const step = () => (rail.querySelector('li')?.getBoundingClientRect().width ?? 240) + 24;
+    const update = () => {
+      prev.disabled = rail.scrollLeft <= 4;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <style>
   .trust { border-block: 1px solid var(--line); background: var(--bg-deep); }
   .trust-list { list-style: none; margin-block: 0; padding: 1.4rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem 2rem; }
@@ -174,7 +187,25 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
   .head h2 { margin: 0; }
   .head a { font-weight: 600; }
-  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 2rem); }
+  .head-actions { display: flex; align-items: center; gap: 0.6rem; }
+  .head-actions a { margin-right: 0.6rem; }
+  .rail-btn {
+    display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; cursor: pointer;
+    background: transparent; border: 1px solid var(--gold-deep); color: var(--gold);
+  }
+  .rail-btn:hover { background: var(--gold); color: var(--bg); }
+  .rail-btn:disabled { opacity: 0.35; cursor: default; background: transparent; color: var(--gold); }
+  .rail-btn :global(svg) { width: 1.2rem; height: 1.2rem; }
+  /* Horizontal slider: aligned to the page column, bleeding off the right edge. */
+  .rail {
+    --edge: max(var(--gutter), calc((100% - var(--max)) / 2));
+    list-style: none; margin: 0; padding: 0.25rem var(--edge) 1rem;
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(12.5rem, 21vw, 16.5rem); gap: clamp(1rem, 2vw, 1.75rem);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail li { scroll-snap-align: start; }
   .tile { display: block; color: inherit; text-decoration: none; }
   .arch { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); overflow: hidden; margin-bottom: 1rem; box-shadow: 0 0 0 1.5px var(--gold-deep); }
   .arch :global(svg) { width: 100%; height: 100%; transition: transform 0.6s ease; }
@@ -183,7 +214,6 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
   .tile:hover h3 { color: var(--gold); }
   .tile p { color: var(--text-soft); font-size: var(--step--1); margin-bottom: 0.5rem; }
   .from { font-weight: 700; font-size: var(--step--1); color: var(--gold); }
-  .more { margin-top: 2rem; color: var(--text-soft); }
 
   .wholesale-band { background: var(--bg-deep); border-block: 1px solid var(--line); padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); overflow: hidden; }
   .band-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -222,8 +252,16 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
 
   @media (max-width: 900px) {
     .band-grid, .visit-grid { grid-template-columns: 1fr; }
-    .trust-list, .designs { grid-template-columns: repeat(2, 1fr); }
-    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .trust-list { grid-template-columns: repeat(2, 1fr); }
+    .rail { grid-auto-columns: 62%; }
+    .rail-btn { display: none; }
+    .designs {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%;
+      overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    }
+    .designs::-webkit-scrollbar { display: none; }
+    .designs > :global(*) { scroll-snap-align: start; }
     .steps { grid-template-columns: 1fr; }
   }
 </style>
