@@ -1,22 +1,19 @@
 ---
-// A narrow repeating band of diamonds and stars, a nod to the geometric borders on Somali
-// woven mats and embroidered dirac hems. Used as a divider.
-interface Props { class?: string; tone?: 'light' | 'dark' }
-const { class: className, tone = 'light' } = Astro.props;
+// Henna vine divider: a curling stem with leaves and dots, drawn in gold. Repeats across the width.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+const W = 600, H = 120;
+const y = (i: number) => 60 + Math.sin(i * 1.1) * 26;
+const stem = Array.from({ length: 11 }, (_, i) => `${i * 60} ${y(i).toFixed(1)}`).join(' L');
+const leaves = Array.from({ length: 9 }, (_, i) => {
+  const x = 30 + i * 62, yy = 60 + Math.sin(i * 1.1) * 26, up = i % 2 ? -1 : 1;
+  return { d: `M${x} ${yy.toFixed(1)} q${10 * up} ${-22 * up} 26 ${-26 * up} q-6 ${16 * up} -26 ${26 * up}Z`, cx: x + 28, cy: yy - 32 * up, cx2: x + 38, cy2: yy - 26 * up };
+});
+const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' width='${W}' height='${H}'><g fill='none' stroke='%23e2b866' stroke-width='1.6' stroke-linejoin='round'><path d='M${stem}'/>${leaves.map((l) => `<path d='${l.d}'/>`).join('')}</g><g fill='%23e2b866'>${leaves.map((l) => `<circle cx='${l.cx}' cy='${l.cy.toFixed(1)}' r='2.6'/><circle cx='${l.cx2}' cy='${l.cy2.toFixed(1)}' r='1.6'/>`).join('')}</g></svg>`;
+const bg = `url("data:image/svg+xml,${svg.replace(/</g, '%3C').replace(/>/g, '%3E').replace(/"/g, "'")}")`;
 ---
-<div class:list={['motif', `motif-${tone}`, className]} role="presentation"></div>
+<div class:list={['vine', className]} role="presentation" style={`background-image:${bg}`}></div>
 
 <style>
-  .motif {
-    height: 22px;
-    background-repeat: repeat-x;
-    background-size: 44px 22px;
-    background-position: center;
-  }
-  .motif-light {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 11h44' stroke='%23e9a93a' stroke-width='1.5'/%3E%3Cpath d='M22 2l9 9-9 9-9-9z' fill='%232e2a6b'/%3E%3Cpath d='M22 7l4 4-4 4-4-4z' fill='%23e9a93a'/%3E%3Ccircle cx='3' cy='11' r='2.2' fill='%23c8336e'/%3E%3Ccircle cx='41' cy='11' r='2.2' fill='%23c8336e'/%3E%3C/svg%3E");
-  }
-  .motif-dark {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 11h44' stroke='%23e9a93a' stroke-width='1.5'/%3E%3Cpath d='M22 2l9 9-9 9-9-9z' fill='%23f7f5fb'/%3E%3Cpath d='M22 7l4 4-4 4-4-4z' fill='%23e9a93a'/%3E%3Ccircle cx='3' cy='11' r='2.2' fill='%234189dd'/%3E%3Ccircle cx='41' cy='11' r='2.2' fill='%234189dd'/%3E%3C/svg%3E");
-  }
+  .vine { height: 48px; background-repeat: repeat-x; background-size: 240px 48px; background-position: center; opacity: 0.75; }
 </style>

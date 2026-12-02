@@ -59,7 +59,7 @@ const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#2e2a6b" />
+    <meta name="theme-color" content="#22091f" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -89,10 +89,10 @@ const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
     position: fixed; right: 1rem; bottom: 1rem; z-index: 60;
     display: none; place-items: center;
     width: 3.5rem; height: 3.5rem; border-radius: 50%;
-    background: var(--whatsapp); color: var(--white);
+    background: var(--whatsapp); color: #fff;
     box-shadow: 0 10px 24px -8px rgba(31, 157, 85, 0.6);
   }
   .float-wa :global(svg) { width: 1.9rem; height: 1.9rem; }
-  .float-wa:hover { color: var(--white); background: #17834a; }
+  .float-wa:hover { color: #fff; background: #17834a; }
   @media (max-width: 720px) { .float-wa { display: grid; } }
 </style>

@@ -1,13 +1,11 @@
 ---
-// Wordmark: a diamond emblem (from the hem motif) beside the name.
-interface Props { tone?: 'dark' | 'light' }
-const { tone = 'dark' } = Astro.props;
+// Wordmark: a gold diamond emblem (from dirac hem embroidery) beside the name in italic Bodoni.
 ---
-<span class:list={['logo', `logo-${tone}`]}>
+<span class="logo">
   <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
-    <path d="M20 1 39 20 20 39 1 20Z" fill="currentColor" />
-    <path d="M20 8 32 20 20 32 8 20Z" fill="none" stroke="#e9a93a" stroke-width="2" />
-    <path d="M20 14 26 20 20 26 14 20Z" fill="#c8336e" />
+    <path d="M20 1 39 20 20 39 1 20Z" fill="none" stroke="#e2b866" stroke-width="2" />
+    <path d="M20 9 31 20 20 31 9 20Z" fill="#e2b866" />
+    <path d="M20 15 25 20 20 25 15 20Z" fill="#c2266e" />
   </svg>
   <span class="words">
     <span class="name">Sandheere</span>
@@ -16,11 +14,9 @@ const { tone = 'dark' } = Astro.props;
 </span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.6rem; line-height: 1; }
-  .logo-dark { color: var(--indigo); }
-  .logo-light { color: var(--paper); }
-  .emblem { width: 2.1rem; height: 2.1rem; flex: none; }
-  .words { display: flex; flex-direction: column; gap: 0.2rem; }
-  .name { font-family: var(--font-display); font-size: 1.45rem; letter-spacing: 0.005em; }
-  .sub { font-size: 0.72rem; letter-spacing: 0.08em; opacity: 0.8; }
+  .logo { display: inline-flex; align-items: center; gap: 0.65rem; line-height: 1; }
+  .emblem { width: 2.2rem; height: 2.2rem; flex: none; }
+  .words { display: flex; flex-direction: column; gap: 0.25rem; }
+  .name { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.6rem; color: var(--gold); }
+  .sub { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--text-soft); }
 </style>

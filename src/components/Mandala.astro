@@ -1,0 +1,26 @@
+---
+// Henna-style mandala drawn as gold linework: rings of petals and dots.
+interface Props { class?: string; color?: string }
+const { class: className, color = 'var(--gold)' } = Astro.props;
+const ring = (r: number, count: number, len: number, wid: number) =>
+  Array.from({ length: count }, (_, i) => ({ a: (360 / count) * i, r, len, wid }));
+const rings = [...ring(40, 8, 16, 7), ...ring(86, 16, 18, 6), ...ring(140, 24, 22, 8)];
+const seeds = ring(86, 16, 6, 2.5);
+const dots = Array.from({ length: 48 }, (_, i) => {
+  const a = (i * 7.5 * Math.PI) / 180;
+  return { x: 200 + 172 * Math.sin(a), y: 200 - 172 * Math.cos(a), r: i % 2 ? 2 : 3.4 };
+});
+---
+<svg class={className} viewBox="0 0 400 400" aria-hidden="true" style={`color:${color}`}>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="200" cy="200" r="18" stroke-width="2" />
+    <circle cx="200" cy="200" r="64" />
+    <circle cx="200" cy="200" r="112" stroke-dasharray="2 6" />
+    {rings.map((p) => <ellipse cx="200" cy={200 - p.r} rx={p.wid} ry={p.len} transform={`rotate(${p.a} 200 200)`} />)}
+  </g>
+  <g fill="currentColor">
+    <circle cx="200" cy="200" r="6" />
+    {seeds.map((p) => <ellipse cx="200" cy={200 - p.r} rx={p.wid} ry={p.len} transform={`rotate(${p.a} 200 200)`} />)}
+    {dots.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r} />)}
+  </g>
+</svg>

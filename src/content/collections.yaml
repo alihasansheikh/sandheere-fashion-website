@@ -10,7 +10,7 @@
     as a set with a matching gorgorad and garbasaar.
   fabric: Fransawe chiffon
   priceFrom: 60
-  palette: ['#C8336E', '#E9A93A', '#2E2A6B']
+  palette: ['#8E1452', '#C2266E', '#E8C27A']
   pattern: floral
 
 - id: hareer
@@ -22,7 +22,7 @@
     which makes it a favourite for everyday wear, family visits and gatherings.
   fabric: Hareer
   priceFrom: 60
-  palette: ['#4189DD', '#F2C6D6', '#2E2A6B']
+  palette: ['#3C1A6E', '#6B3FA0', '#E8C27A']
   pattern: paisley
 
 - id: makhmal
@@ -34,7 +34,7 @@
     and cooler weather.
   fabric: Makhmal velvet
   priceFrom: 60
-  palette: ['#5B1A3A', '#E9A93A', '#1E1B3A']
+  palette: ['#0F4F4A', '#1C7A6F', '#E8C27A']
   pattern: geometric
 
 - id: aroos
@@ -46,7 +46,7 @@
     design for your wedding. Bridal dirac starts from AED 900 and goes up to AED 1,700.
   fabric: Chiffon and makhmal with handwork
   priceFrom: 900
-  palette: ['#F4E4C1', '#C9922E', '#C8336E']
+  palette: ['#F4E4C1', '#FFF6E2', '#B8862F']
   pattern: border
 
 - id: baa
@@ -58,7 +58,7 @@
     today.
   fabric: Chiffon and hareer
   priceFrom: 60
-  palette: ['#11706F', '#7CC4BE', '#E9A93A']
+  palette: ['#7A1E1E', '#B8402F', '#E8C27A']
   pattern: paisley
 
 - id: malhees
@@ -70,7 +70,7 @@
     today.
   fabric: Mixed fabrics
   priceFrom: 60
-  palette: ['#9B7BC4', '#E6E2F2', '#C8336E']
+  palette: ['#1B2F6B', '#33539E', '#E8C27A']
   pattern: geometric
 
 - id: gorgorad
@@ -82,7 +82,7 @@
     it on its own.
   fabric: Satin and cotton blends
   priceFrom: 60
-  palette: ['#2E2A6B', '#4189DD', '#E6E2F2']
+  palette: ['#5A0F3C', '#8E1452', '#E8C27A']
   pattern: plain
 
 - id: garbasaar
@@ -94,7 +94,7 @@
     match our dirac, or to wear with your own.
   fabric: Chiffon
   priceFrom: 60
-  palette: ['#E9A93A', '#C8336E', '#F7F5FB']
+  palette: ['#E8C27A', '#F6DFA4', '#8E1452']
   pattern: floral
 
 - id: embroidery
@@ -106,5 +106,5 @@
     tailoring orders. Tell us the colour and design you have in mind.
   fabric: Chiffon, hareer and makhmal
   priceFrom: 60
-  palette: ['#1E1B3A', '#E9A93A', '#C8336E']
+  palette: ['#1A0716', '#3A1233', '#E2B866']
   pattern: border

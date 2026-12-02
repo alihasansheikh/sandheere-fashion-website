@@ -3,7 +3,7 @@
 Business website for **Sandheere Fashion**, a Somali dirac shop in Souk Somali, Al Ras, Deira, Dubai (since 2003).
 It is a showcase site: no cart or online payment. Every "buy" action opens WhatsApp with a pre-written message.
 
-Built with [Astro](https://astro.build) as a static site. No database and no server: it can be hosted free on Vercel, Netlify or Cloudflare Pages.
+Built with [Astro](https://astro.build) as a static site. Theme: "Habeen Aroos" (plum, gold and magenta, Bodoni Moda + Figtree, henna linework). Colours live in `src/styles/global.css`. No database and no server: it can be hosted free on Vercel, Netlify or Cloudflare Pages.
 
 ## Pages
 

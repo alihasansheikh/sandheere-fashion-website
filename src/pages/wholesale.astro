@@ -39,7 +39,7 @@ const waList = whatsappLink('Salaam, I would like your wholesale price list and 
   </section>
 
   <section class="process" aria-labelledby="process-title">
-    <Motif tone="dark" />
+    <Motif />
     <div class="wrap section">
       <h2 id="process-title">How a wholesale order works</h2>
       <ol class="steps">
@@ -153,38 +153,36 @@ const waList = whatsappLink('Salaam, I would like your wholesale price list and 
   .page-head .btn-row { margin-top: 1.5rem; }
   .terms-section { padding-top: 1rem; }
   .terms { margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: clamp(2rem, 5vw, 4rem); }
-  .terms div { padding: 1.1rem 0; border-top: 1px solid var(--mist); }
-  .terms dt { font-weight: 700; color: var(--rose); margin-bottom: 0.25rem; }
+  .terms div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  .terms dt { font-weight: 700; color: var(--gold); margin-bottom: 0.25rem; }
   .terms dd { margin: 0; }
 
-  .process { background: var(--indigo); color: var(--paper); }
-  .process h2 { color: var(--white); }
+  .process { background: var(--bg-deep); color: var(--text); border-block: 1px solid var(--line); }
   .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
-  .steps li { counter-increment: step; border-top: 2px solid var(--saffron); padding-top: 1.2rem; }
-  .steps li::before { content: counter(step); font-family: var(--font-display); font-size: var(--step-3); color: var(--saffron); line-height: 1; display: block; margin-bottom: 0.8rem; }
-  .steps h3 { color: var(--white); }
-  .steps p { color: #dcd8ef; }
+  .steps li { counter-increment: step; border-top: 1px solid var(--gold-deep); padding-top: 1.2rem; }
+  .steps li::before { content: counter(step); font-family: var(--font-display); font-style: italic; font-size: var(--step-3); color: var(--gold); line-height: 1; display: block; margin-bottom: 0.8rem; }
+  .steps p { color: var(--text-soft); }
 
   .chips { list-style: none; padding: 0; margin: 1rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chips li { padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--white); border: 1px solid var(--mist); }
-  .small { font-size: var(--step--1); color: var(--ink-soft); }
+  .chips li { padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--bg-raised); border: 1px solid var(--line); }
+  .small { font-size: var(--step--1); color: var(--text-soft); }
 
-  .enquiry-section { background: var(--paper-deep); }
+  .enquiry-section { background: var(--bg-raised); }
   .enquiry-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .enquiry { background: var(--white); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--mist); display: grid; gap: 1.2rem; }
+  .enquiry { background: var(--bg); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--line); display: grid; gap: 1.2rem; }
   .field { display: grid; gap: 0.4rem; border: 0; margin: 0; padding: 0; min-width: 0; }
   .field label, .field legend { font-weight: 600; padding: 0; }
-  .opt { font-weight: 400; color: var(--ink-soft); }
+  .opt { font-weight: 400; color: var(--text-soft); }
   input:not([type='checkbox']):not([type='radio']), select, textarea {
     font: inherit; color: inherit; width: 100%;
-    padding: 0.7rem 0.85rem; border: 1.5px solid var(--mist); border-radius: 0.7rem; background: var(--paper);
+    padding: 0.7rem 0.85rem; border: 1.5px solid var(--line); border-radius: 0.7rem; background: var(--bg-deep);
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(65, 137, 221, 0.25); }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px rgba(226, 184, 102, 0.25); }
   .checks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-  .check { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 400 !important; padding: 0.45rem 0.8rem; border: 1.5px solid var(--mist); border-radius: 999px; cursor: pointer; }
-  .check:has(input:checked) { border-color: var(--indigo); background: var(--paper-deep); }
-  .check input { accent-color: var(--indigo); }
-  .error { color: #b3123f; font-weight: 600; margin: 0; }
+  .check { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 400 !important; padding: 0.45rem 0.8rem; border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; }
+  .check:has(input:checked) { border-color: var(--gold); background: rgba(226, 184, 102, 0.12); }
+  .check input { accent-color: var(--gold); }
+  .error { color: #ff8fb3; font-weight: 600; margin: 0; }
   .enquiry button { justify-self: start; }
 
   @media (max-width: 900px) {

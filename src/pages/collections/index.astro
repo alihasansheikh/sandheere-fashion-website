@@ -33,16 +33,16 @@ const count = (id: string) => designs.filter((d) => d.data.collection === id).le
   .row {
     display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr; gap: clamp(1.25rem, 4vw, 3rem);
     align-items: center; color: inherit; text-decoration: none;
-    padding-bottom: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--mist);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--line);
   }
   .row:last-child { border-bottom: 0; }
-  .arch { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); overflow: hidden; }
+  .arch { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); overflow: hidden; box-shadow: 0 0 0 1.5px var(--gold-deep); }
   .arch :global(svg) { width: 100%; height: 100%; }
-  h2 { color: var(--indigo); margin-bottom: 0.4rem; }
-  .row:hover h2 { color: var(--rose); }
-  .text p { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
+  h2 { color: var(--heading); margin-bottom: 0.4rem; }
+  .row:hover h2 { color: var(--gold); }
+  .text p { color: var(--text-soft); font-size: var(--step-1); line-height: 1.5; }
   .text .facts { font-size: var(--step-0); }
-  .go { font-weight: 700; color: var(--indigo); text-decoration: underline; text-underline-offset: 0.2em; }
+  .go { font-weight: 700; color: var(--gold); text-decoration: underline; text-underline-offset: 0.2em; }
   @media (max-width: 560px) {
     .row { grid-template-columns: 7rem 1fr; align-items: start; }
     .text p { font-size: var(--step-0); }
