@@ -1,22 +1,26 @@
 ---
-// Wordmark: a gold diamond emblem (from dirac hem embroidery) beside the name in italic Bodoni.
+// Sandheere Fashion logo (owner's artwork). The pink is lifted slightly from the
+// original magenta so it reads on the dark plum background.
+// "bar" = monogram + wordmark side by side (header); "full" = stacked logo (footer).
+interface Props { variant?: 'bar' | 'full' }
+const { variant = 'bar' } = Astro.props;
 ---
-<span class="logo">
-  <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
-    <path d="M20 1 39 20 20 39 1 20Z" fill="none" stroke="#e2b866" stroke-width="2" />
-    <path d="M20 9 31 20 20 31 9 20Z" fill="#e2b866" />
-    <path d="M20 15 25 20 20 25 15 20Z" fill="#c2266e" />
-  </svg>
-  <span class="words">
-    <span class="name">Sandheere</span>
-    <span class="sub">Fashion, Dubai</span>
+{variant === 'full' ? (
+  <img class="logo-full" src="/brand/logo-full.webp" width="480" height="378" alt="Sandheere Fashion" loading="lazy" decoding="async" />
+) : (
+  <span class="logo-bar">
+    <img class="mark" src="/brand/logo-mark.webp" width="165" height="120" alt="" decoding="async" />
+    <img class="word" src="/brand/logo-word.webp" width="354" height="96" alt="Sandheere Fashion" decoding="async" />
   </span>
-</span>
+)}
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.65rem; line-height: 1; }
-  .emblem { width: 2.2rem; height: 2.2rem; flex: none; }
-  .words { display: flex; flex-direction: column; gap: 0.25rem; }
-  .name { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.6rem; color: var(--gold); }
-  .sub { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--text-soft); }
+  .logo-bar { display: inline-flex; align-items: center; gap: 0.55rem; line-height: 0; }
+  .mark { height: 3.3rem; width: auto; }
+  .word { height: 2.5rem; width: auto; }
+  .logo-full { width: 15rem; height: auto; }
+  @media (max-width: 480px) {
+    .mark { height: 2.8rem; }
+    .word { height: 2.1rem; }
+  }
 </style>

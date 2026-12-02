@@ -68,3 +68,7 @@ The site deploys as a static Cloudflare Worker (config in `wrangler.jsonc`).
 3. Every push to `main` then rebuilds and redeploys the site automatically.
 
 To use a custom domain, open the Worker's **Settings > Domains & Routes** and add it.
+
+## Logo
+
+The owner's logo lives in `public/brand/`. `logo-mark.webp`, `logo-word.webp` and `logo-full.webp` are cut from the original with a transparent background, and their pink is lifted slightly so they stand out on the dark plum. `logo.png` (the original colours on off-white) is the logo Google sees. The favicons in `public/` use the SF monogram.
