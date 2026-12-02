@@ -2,49 +2,31 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Swatch from '../components/Swatch.astro';
-import Motif from '../components/Motif.astro';
-import Mandala from '../components/Mandala.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import DesignCard from '../components/DesignCard.astro';
+import { reviews } from '../data/reviews';
 import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../data/site';
 
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
 const featured = categories.filter((c) => ['fransawe', 'hareer', 'makhmal', 'aroos'].includes(c.id));
 const more = categories.filter((c) => !featured.includes(c));
+const names = Object.fromEntries(categories.map((c) => [c.id, c.data.name]));
+const newDesigns = (await getCollection('designs')).filter((d) => d.data.isNew).slice(0, 4);
 const wa = whatsappLink('Salaam Sandheere Fashion, I found you on your website.');
 const waWholesale = whatsappLink('Salaam, I would like your wholesale price list and catalogue. I am buying for a shop in: ');
 ---
 <Base>
-  <section class="hero glow">
-    <Mandala class="hero-mandala" />
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="place"><Icon name="pin" /> Souk Somali, Deira, Dubai. Since {site.founded}.</p>
-        <h1>Dirac for the <span class="em">aroos</span>, for Eid, and for every day.</h1>
-        <p class="lede">
-          Fransawe, hareer, makhmal and aroos dirac, with gorgorad and garbasaar to match. Visit us in Souk Somali,
-          Deira, or order on WhatsApp. Wholesale shipped worldwide.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-whatsapp" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
-          <a class="btn btn-ghost" href="/wholesale/">Buy wholesale</a>
-        </div>
-      </div>
+  <h1 class="visually-hidden">Sandheere Fashion: Somali dirac shop in Souk Somali, Deira, Dubai</h1>
+  <HeroSlider />
 
-      <div class="frame" aria-hidden="true">
-        <div class="frame-inner"><Swatch uid="hero" colors={['#8e1452', '#c2266e', '#e8c27a']} pattern="floral" /></div>
-        <span class="stamp">250+<br />designs</span>
-      </div>
-    </div>
-  </section>
-
-  <Motif />
-
-  <section class="section intro">
-    <div class="wrap">
-      <p class="statement">
-        In Souk Somali since {site.founded}, with more than 250 designs in the shop and new prints arriving twice a week.
-      </p>
-    </div>
+  <section class="trust" aria-label="Why shop with us">
+    <ul class="wrap trust-list">
+      <li><Icon name="star" /><span><strong>Since {site.founded}</strong> in Souk Somali, Deira</span></li>
+      <li><Icon name="sparkle" /><span><strong>New prints</strong> twice a week, 250+ designs</span></li>
+      <li><Icon name="box" /><span><strong>Wholesale</strong> from 10 pieces, mixed designs</span></li>
+      <li><Icon name="ship" /><span><strong>Air and sea cargo</strong> to buyers worldwide</span></li>
+    </ul>
   </section>
 
   <section class="section collections" aria-labelledby="collections-title">
@@ -75,6 +57,22 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
       </p>
     </div>
   </section>
+
+  {newDesigns.length > 0 && (
+    <section class="section new-in" aria-labelledby="new-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="new-title">New in the shop</h2>
+          <a href="/collections/">See all designs</a>
+        </div>
+        <div class="designs">
+          {newDesigns.map((d) => (
+            <DesignCard code={d.id} name={d.data.name} collectionName={names[d.data.collection]} image={d.data.image} colors={d.data.colors} pattern={d.data.pattern} isNew={d.data.isNew} sample={d.data.sample} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="wholesale-band glow" aria-labelledby="wholesale-title">
     <div class="wrap band-grid">
@@ -118,6 +116,24 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
     </div>
   </section>
 
+  {reviews.length > 0 && (
+    <section class="section reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <h2 id="reviews-title">What our customers say</h2>
+        <ul class="review-list">
+          {reviews.map((r) => (
+            <li>
+              <blockquote>
+                <p>{r.text}</p>
+                <footer><strong>{r.name}</strong>, {r.place}{r.kind && <span class="kind">{r.kind}</span>}</footer>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
   <section class="section visit" aria-labelledby="visit-title">
     <div class="wrap visit-grid">
       <div class="visit-card">
@@ -141,42 +157,20 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
 </Base>
 
 <style>
-  .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 2rem + 4vw, 5.5rem); overflow: hidden; }
-  .hero :global(.hero-mandala) {
-    position: absolute; z-index: -1; width: min(44rem, 90vw); aspect-ratio: 1;
-    right: -8rem; top: -4rem; opacity: 0.2; pointer-events: none;
-  }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
-  .place { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; letter-spacing: 0.02em; color: var(--gold); margin-bottom: 1.2rem; }
-  .place :global(svg) { width: 1.1rem; height: 1.1rem; }
-  .hero h1 { max-width: 13ch; margin-bottom: 1.5rem; line-height: 1.02; }
-  .hero .lede { margin-bottom: 2rem; }
-
-  /* The dirac in a gold wedding-hall arch. */
-  .frame {
-    position: relative; justify-self: center; width: min(100%, 25rem); aspect-ratio: 3 / 4;
-    padding: 14px; border: 2px solid var(--gold-deep); border-radius: 999px 999px 1.1rem 1.1rem;
-    box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px rgba(226, 184, 102, 0.5), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
-  }
-  .frame-inner { width: 100%; height: 100%; border-radius: 999px 999px 0.6rem 0.6rem; overflow: hidden; }
-  .frame-inner :global(svg) { width: 100%; height: 100%; }
-  .stamp {
-    position: absolute; left: -2.2rem; bottom: 2.5rem; width: 7.5rem; height: 7.5rem; border-radius: 50%;
-    display: grid; place-items: center; text-align: center;
-    background: var(--gold); color: var(--bg);
-    font-family: var(--font-display); font-style: italic; font-size: 1.1rem; line-height: 1.1;
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .frame { animation: rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-    .stamp { animation: rise 1.2s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-    @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
-  }
-
-  .intro { padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
-  .statement { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.2; max-width: 30ch; color: var(--heading); margin: 0; }
-
-  .collections { padding-top: 0; }
+  .trust { border-block: 1px solid var(--line); background: var(--bg-deep); }
+  .trust-list { list-style: none; margin-block: 0; padding: 1.4rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem 2rem; }
+  .trust-list li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: var(--step--1); color: var(--text-soft); line-height: 1.45; }
+  .trust-list strong { display: block; color: var(--heading); font-size: var(--step-0); font-weight: 600; }
+  .trust-list :global(svg) { width: 1.6rem; height: 1.6rem; flex: none; color: var(--gold); }
+  .collections { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
+  .new-in { padding-top: 0; }
+  .designs { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 2rem); }
+  .review-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+  .review-list blockquote { margin: 0; height: 100%; padding: 1.6rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--bg-raised); }
+  .review-list p { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); line-height: 1.4; color: var(--heading); }
+  .review-list footer { color: var(--text-soft); font-size: var(--step--1); }
+  .review-list strong { color: var(--gold); }
+  .kind { display: block; }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
   .head h2 { margin: 0; }
   .head a { font-weight: 600; }
@@ -227,10 +221,8 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
   .tiktok-card:hover .tt-title { text-decoration: underline; text-underline-offset: 0.15em; }
 
   @media (max-width: 900px) {
-    .hero-grid, .band-grid, .visit-grid { grid-template-columns: 1fr; }
-    .frame { width: min(80%, 18rem); margin-top: 1rem; }
-    .stamp { left: -1.5rem; width: 6rem; height: 6rem; font-size: 0.95rem; }
-    .hero :global(.hero-mandala) { width: 30rem; right: -12rem; top: -3rem; }
+    .band-grid, .visit-grid { grid-template-columns: 1fr; }
+    .trust-list, .designs { grid-template-columns: repeat(2, 1fr); }
     .tiles { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: 1fr; }
   }

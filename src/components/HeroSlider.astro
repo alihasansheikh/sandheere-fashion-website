@@ -1,0 +1,179 @@
+---
+// Home page hero: three slides (new arrivals, aroos, wholesale), each with a gold-framed arch.
+// Auto-advances every 7 seconds unless the visitor prefers reduced motion, hovers, or focuses it.
+import Swatch from './Swatch.astro';
+import Mandala from './Mandala.astro';
+import Icon from './Icon.astro';
+import { whatsappLink } from '../data/site';
+
+const slides = [
+  {
+    label: 'New this week',
+    title: 'Fresh Fransawe prints, arriving twice a week.',
+    text: 'Original Fransawe chiffon in grade 1 and grade 2, with gorgorad and garbasaar to match. Ask us what came in today.',
+    primary: { href: '/collections/fransawe/', label: 'See Fransawe' },
+    wa: { text: 'Salaam, what new Fransawe designs came in this week?', label: 'Ask what’s new' },
+    stamp: ['250+', 'designs'],
+    art: { colors: ['#8E1452', '#C2266E', '#E8C27A'], pattern: 'floral' as const },
+  },
+  {
+    label: 'Aroos',
+    title: 'A dirac for the aroos, made to be remembered.',
+    text: 'Bridal dirac with handwork and embroidery, from AED 900. Want your own colours? We tailor to order.',
+    primary: { href: '/collections/aroos/', label: 'See aroos dirac' },
+    wa: { text: 'Salaam, I am looking for an aroos dirac. Can you help me choose or tailor one?', label: 'Plan your aroos dirac' },
+    stamp: ['From', 'AED 900'],
+    art: { colors: ['#F4E4C1', '#FFF6E2', '#B8862F'], pattern: 'border' as const },
+  },
+  {
+    label: 'Wholesale',
+    title: 'Stock your shop from Souk Somali.',
+    text: 'Mix any designs from 10 pieces. We pack in cartons and ship by air or sea cargo to Africa, the Gulf, Europe and North America.',
+    primary: { href: '/wholesale/', label: 'How wholesale works' },
+    wa: { text: 'Salaam, I would like your wholesale price list and catalogue. I am buying for a shop in: ', label: 'Get the price list' },
+    stamp: ['From', '10 pieces'],
+    art: { colors: ['#3C1A6E', '#6B3FA0', '#E8C27A'], pattern: 'paisley' as const },
+  },
+];
+---
+<section class="hero glow" aria-roledescription="carousel" aria-label="Highlights" data-slider>
+  <Mandala class="hero-mandala" />
+  <div class="wrap">
+    <div class="track">
+      {slides.map((s, i) => (
+        <article class="slide" data-slide aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} data-active={i === 0 ? 'true' : undefined} aria-hidden={i === 0 ? undefined : 'true'}>
+          <div class="copy">
+            <p class="label">{s.label}</p>
+            <h2>{s.title}</h2>
+            <p class="lede">{s.text}</p>
+            <div class="btn-row">
+              <a class="btn btn-gold" href={s.primary.href} tabindex={i === 0 ? undefined : -1}>{s.primary.label}</a>
+              <a class="btn btn-whatsapp" href={whatsappLink(s.wa.text)} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1}><Icon name="whatsapp" /> {s.wa.label}</a>
+            </div>
+          </div>
+          <div class="frame" aria-hidden="true">
+            <div class="frame-inner"><Swatch uid={`hero-${i}`} colors={s.art.colors} pattern={s.art.pattern} /></div>
+            <span class="stamp">{s.stamp[0]}<br />{s.stamp[1]}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="controls">
+      <button type="button" class="nav-btn" data-prev aria-label="Previous slide"><Icon name="chevron-left" /></button>
+      <p class="count" aria-live="polite"><span data-current>01</span> / {String(slides.length).padStart(2, '0')}</p>
+      <button type="button" class="nav-btn" data-next aria-label="Next slide"><Icon name="chevron-right" /></button>
+      <div class="dots">
+        {slides.map((s, i) => (
+          <button type="button" class="dot" data-dot={i} aria-label={`Show slide ${i + 1}: ${s.label}`} aria-current={i === 0 ? 'true' : undefined}></button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const current = root.querySelector<HTMLElement>('[data-current]');
+    let index = 0;
+    let timer: number | undefined;
+
+    const show = (next: number) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.toggleAttribute('data-active', active);
+        if (active) slide.removeAttribute('aria-hidden'); else slide.setAttribute('aria-hidden', 'true');
+        slide.querySelectorAll<HTMLElement>('a, button').forEach((el) => (el.tabIndex = active ? 0 : -1));
+      });
+      dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+      if (current) current.textContent = String(index + 1).padStart(2, '0');
+    };
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      if (reduce) return;
+      stop();
+      timer = window.setInterval(() => show(index + 1), 7000);
+    };
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => { show(index - 1); start(); });
+    root.querySelector('[data-next]')?.addEventListener('click', () => { show(index + 1); start(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+
+    // Swipe on phones.
+    let x0: number | null = null;
+    root.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+      start();
+    });
+
+    start();
+  });
+</script>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) clamp(2rem, 1.5rem + 2vw, 3rem); overflow: hidden; }
+  .hero :global(.hero-mandala) {
+    position: absolute; z-index: -1; width: min(44rem, 90vw); aspect-ratio: 1;
+    right: -8rem; top: -4rem; opacity: 0.2; pointer-events: none;
+  }
+  .track { display: grid; }
+  .slide {
+    grid-area: 1 / 1; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 4vw, 4rem); align-items: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+  }
+  .slide[data-active] { opacity: 1; visibility: visible; transition: opacity 0.7s ease, visibility 0s; }
+  .label {
+    display: inline-block; margin-bottom: 1.1rem; padding: 0.3rem 0.9rem; border-radius: 999px;
+    border: 1px solid var(--gold-deep); color: var(--gold); font-weight: 600; font-size: var(--step--1);
+  }
+  h2 { font-size: var(--step-4); line-height: 1.02; max-width: 13ch; margin-bottom: 1.4rem; }
+  .lede { margin-bottom: 2rem; }
+
+  .frame {
+    position: relative; justify-self: center; width: min(100%, 24rem); aspect-ratio: 3 / 4;
+    padding: 14px; border: 2px solid var(--gold-deep); border-radius: 999px 999px 1.1rem 1.1rem;
+    box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px rgba(226, 184, 102, 0.5), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  }
+  .frame-inner { width: 100%; height: 100%; border-radius: 999px 999px 0.6rem 0.6rem; overflow: hidden; }
+  .frame-inner :global(svg) { width: 100%; height: 100%; }
+  .stamp {
+    position: absolute; left: -2.2rem; bottom: 2.5rem; width: 7.5rem; height: 7.5rem; border-radius: 50%;
+    display: grid; place-items: center; text-align: center;
+    background: var(--gold); color: var(--bg);
+    font-family: var(--font-display); font-style: italic; font-size: 1.1rem; line-height: 1.15;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  .controls { display: flex; align-items: center; gap: 0.75rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .nav-btn {
+    display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; cursor: pointer;
+    background: transparent; border: 1px solid var(--gold-deep); color: var(--gold);
+  }
+  .nav-btn:hover { background: var(--gold); color: var(--bg); }
+  .nav-btn :global(svg) { width: 1.2rem; height: 1.2rem; }
+  .count { margin: 0; font-family: var(--font-display); font-style: italic; color: var(--text-soft); min-width: 4.5rem; text-align: center; }
+  .dots { display: flex; gap: 0.5rem; margin-left: auto; }
+  .dot { width: 2rem; height: 3px; padding: 0; border: 0; border-radius: 2px; background: var(--line); cursor: pointer; }
+  .dot[aria-current] { background: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce) { .slide, .slide[data-active] { transition: none; } }
+  @media (max-width: 900px) {
+    .slide { grid-template-columns: 1fr; }
+    .frame { width: min(75%, 17rem); margin-top: 0.5rem; }
+    .stamp { left: -1.5rem; width: 6rem; height: 6rem; font-size: 0.95rem; }
+    .hero :global(.hero-mandala) { width: 30rem; right: -12rem; top: -3rem; }
+  }
+</style>
