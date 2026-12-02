@@ -58,3 +58,13 @@ A design can appear in more than one collection with `alsoIn` (all current photo
 - When the domain is connected, update `site` in `astro.config.mjs`, `url` in `src/data/site.ts`, and the sitemap line in `public/robots.txt`.
 
 See [`docs/local-seo.md`](docs/local-seo.md) for setting up Google Business Profile and fixing other listings.
+
+## Hosting on Cloudflare
+
+The site deploys as a static Cloudflare Worker (config in `wrangler.jsonc`).
+
+1. In the Cloudflare dashboard go to **Workers & Pages > Create > Import a repository** and pick this repo.
+2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+3. Every push to `main` then rebuilds and redeploys the site automatically.
+
+To use a custom domain, open the Worker's **Settings > Domains & Routes** and add it.
