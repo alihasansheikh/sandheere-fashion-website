@@ -12,7 +12,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: 'Do you ship abroad?',
-    a: `We ship wholesale orders of ${site.wholesale.moq} pieces or more by cargo. Air cargo takes about ${site.wholesale.air}, and sea cargo about ${site.wholesale.sea}. We don't ship single pieces abroad.`,
+    a: `We ship wholesale orders of ${site.wholesale.moq} pieces or more by air or sea cargo. We don't ship single pieces abroad.`,
   },
   {
     q: 'How do I pay?',

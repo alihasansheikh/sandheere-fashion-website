@@ -33,8 +33,6 @@ export const site = {
   wholesale: {
     moq: 10,
     mixDesigns: true,
-    air: '4 to 5 days',
-    sea: '15 to 25 days',
     packing: 'Cartons',
     countries: [
       'Ethiopia', 'Kenya', 'Somalia', 'Tanzania', 'Burundi', 'Mali', 'Senegal',

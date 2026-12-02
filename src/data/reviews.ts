@@ -2,5 +2,5 @@
 // Only add reviews customers actually gave (for example from WhatsApp messages or Google), with their permission.
 //
 // Example:
-//   { name: 'Amina', place: 'Nairobi, Kenya', text: 'Beautiful Fransawe, exactly like the video. Arrived in 5 days.', kind: 'Wholesale buyer' },
+//   { name: 'Amina', place: 'Nairobi, Kenya', text: 'Beautiful Fransawe, exactly like the video.', kind: 'Wholesale buyer' },
 export const reviews: { name: string; place: string; text: string; kind?: string }[] = [];

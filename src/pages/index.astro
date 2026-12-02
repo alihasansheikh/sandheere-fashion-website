@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Swatch from '../components/Swatch.astro';
 import HeroSlider from '../components/HeroSlider.astro';
 import DesignCard from '../components/DesignCard.astro';
+import Mandala from '../components/Mandala.astro';
 import { reviews } from '../data/reviews';
 import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../data/site';
@@ -81,12 +82,7 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
           <a class="btn btn-whatsapp" href={waWholesale} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ask for the price list</a>
         </div>
       </div>
-      <dl class="terms">
-        <div><dt>Minimum order</dt><dd>{site.wholesale.moq} pieces, and you can mix designs and colours</dd></div>
-        <div><dt>Shipping</dt><dd>Air cargo in {site.wholesale.air}, or sea cargo in {site.wholesale.sea}</dd></div>
-        <div><dt>Payment</dt><dd>A deposit to start, and the balance when your order is packed</dd></div>
-        <div><dt>Prices</dt><dd>Wholesale prices depend on quantity. Message us for the price list.</dd></div>
-      </dl>
+      <Mandala class="band-mandala" />
     </div>
   </section>
 
@@ -218,12 +214,8 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
   .wholesale-band { background: var(--bg-deep); border-block: 1px solid var(--line); padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); overflow: hidden; }
   .band-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
   .wholesale-band p { color: var(--text-soft); margin-bottom: 2rem; }
-  .terms { margin: 0; display: grid; gap: 0; }
-  .terms div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
-  .terms div:last-child { border-bottom: 1px solid var(--line); }
-  .terms dt { font-weight: 700; color: var(--gold); margin-bottom: 0.2rem; }
-  .terms dd { margin: 0; color: var(--text); }
-
+  .band-grid { align-items: center; }
+  .band-grid :global(.band-mandala) { width: min(100%, 22rem); justify-self: center; opacity: 0.55; }
   .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
   .steps li { counter-increment: step; border-top: 1px solid var(--gold-deep); padding-top: 1.2rem; }
   .steps li::before { content: counter(step); font-family: var(--font-display); font-style: italic; font-size: var(--step-3); color: var(--gold); line-height: 1; display: block; margin-bottom: 0.8rem; }
@@ -252,6 +244,7 @@ const waWholesale = whatsappLink('Salaam, I would like your wholesale price list
 
   @media (max-width: 900px) {
     .band-grid, .visit-grid { grid-template-columns: 1fr; }
+    .band-grid :global(.band-mandala) { display: none; }
     .trust-list { grid-template-columns: repeat(2, 1fr); }
     .rail { grid-auto-columns: 62%; }
     .rail-btn { display: none; }
