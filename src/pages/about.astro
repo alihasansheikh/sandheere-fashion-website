@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import aboutPhoto from '../assets/designs/SF-MH-006.jpg';
 import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../data/site';
 ---
@@ -14,7 +15,7 @@ import { site, whatsappLink } from '../data/site';
         {' '}{site.owner}.
       </p>
     </div>
-    <div class="arch"><Photo src="/designs/SF-MH-006.jpg" alt="Emerald and gold makhmal dirac on display at Sandheere Fashion" sizes="16rem" /></div>
+    <div class="arch"><Photo src={aboutPhoto} alt="Emerald and gold makhmal dirac on display at Sandheere Fashion" sizes="16rem" /></div>
   </section>
 
   <section class="wrap section prose">

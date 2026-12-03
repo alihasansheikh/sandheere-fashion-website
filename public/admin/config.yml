@@ -1,0 +1,193 @@
+# Admin page for Sandheere Fashion (Sveltia CMS). Open https://<site>/admin/ to use it.
+# Every save is a commit to the main branch, and Cloudflare rebuilds the site about a minute later.
+
+backend:
+  name: github
+  repo: alihasansheikh/sandheere-fashion-website
+  branch: main
+  # Sign-in for the owner without a GitHub account, through Sveltia CMS Additions on Cloudflare
+  # (see docs/admin-setup.md).
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.alihasansheikh01.workers.dev
+  commit_messages:
+    create: 'Add {{collection}} "{{slug}}" from the admin page'
+    update: 'Update {{collection}} "{{slug}}" from the admin page'
+    delete: 'Remove {{collection}} "{{slug}}" from the admin page'
+    uploadMedia: 'Upload "{{path}}" from the admin page'
+    deleteMedia: 'Delete "{{path}}" from the admin page'
+
+logo:
+  src: /brand/logo-mark.webp
+app_title: Sandheere Fashion
+
+media_folder: src/assets/designs
+public_folder: /src/assets/designs
+
+# Phone photos are shrunk and converted to WebP in the browser before they are saved,
+# so a 5 MB photo becomes about 200 KB.
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1400
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: designs
+    label: Designs
+    label_singular: Design
+    description: Each design is one dirac photo with its code. Add new prints here.
+    folder: src/content/designs
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    identifier_field: code
+    slug: '{{code}}'
+    summary: '{{code}}: {{name}}'
+    sortable_fields:
+      fields: [code, name, collection]
+      default:
+        field: code
+        direction: descending
+    view_filters:
+      filters:
+        - name: new
+          label: Marked New
+          field: isNew
+          pattern: true
+        - name: featured
+          label: On the home page
+          field: featured
+          pattern: true
+    view_groups:
+      groups:
+        - name: collection
+          label: Collection
+          field: collection
+    media_folder: /src/assets/designs
+    public_folder: ../../assets/designs
+    fields:
+      - name: code
+        label: Design code
+        hint: 'The code customers quote on WhatsApp, like SF-FR-004. Codes: FR Fransawe, HR Hareer, MK Makhmal, MH Makhmal with handwork, AR Aroos, GG Gorgorad, GB Garbasaar.'
+        widget: string
+        pattern: ['^SF-[A-Z]{2}-[0-9]{3}$', 'Use the form SF-XX-000, for example SF-FR-004']
+      - name: name
+        label: Short description
+        hint: Colours or print, for example "Emerald and gold floral".
+        widget: string
+      - name: image
+        label: Photo
+        hint: A portrait photo of the dirac works best.
+        widget: image
+        choose_url: false
+        media_libraries:
+          default:
+            config:
+              filename_template: '{{fields.code}}'
+      - name: collection
+        label: Collection
+        widget: relation
+        collection: collections
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+      - name: alsoIn
+        label: Also show in
+        hint: Optional. Other collections where this design should appear too, like "Half baa and full baa".
+        widget: relation
+        collection: collections
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        required: false
+      - name: isNew
+        label: Show a "New" tag
+        widget: boolean
+        default: true
+      - name: featured
+        label: Show in "Featured designs" on the home page
+        hint: The home page shows four featured designs.
+        widget: boolean
+        default: false
+      - name: hero
+        label: Show in the swapping photo stack at the top of the home page
+        hint: Pick four to eight designs.
+        widget: boolean
+        default: false
+
+  - name: collections
+    label: Collections
+    label_singular: Collection
+    description: The collection pages, their text and starting prices.
+    folder: src/content/collections
+    extension: yaml
+    format: yaml
+    create: true
+    delete: false
+    identifier_field: name
+    summary: '{{name}} (from AED {{priceFrom}})'
+    sortable_fields:
+      fields: [order, name]
+      default:
+        field: order
+        direction: ascending
+    media_folder: /src/assets/designs
+    public_folder: ../../assets/designs
+    fields:
+      - name: name
+        label: Name
+        widget: string
+      - name: order
+        label: Position
+        hint: Where it appears in the list. 1 is first.
+        widget: number
+        value_type: int
+        min: 1
+      - name: summary
+        label: One-line summary
+        hint: Shown under the name on the home page.
+        widget: string
+      - name: description
+        label: Description
+        hint: Shown at the top of the collection page.
+        widget: text
+      - name: fabric
+        label: Fabric
+        widget: string
+      - name: priceFrom
+        label: Price from (AED)
+        widget: number
+        value_type: int
+        min: 0
+      - name: cover
+        label: Cover photo
+        hint: Optional. Without one, a fabric pattern is drawn instead.
+        widget: image
+        required: false
+        choose_url: false
+      - name: pattern
+        label: Placeholder pattern
+        hint: Only used when there is no cover photo.
+        widget: select
+        options: [floral, paisley, geometric, border, plain]
+        default: floral
+        required: false
+      - name: palette
+        label: Placeholder colours
+        hint: Only used when there is no cover photo. Three colours.
+        widget: list
+        field: { name: colour, label: Colour, widget: color }
+        min: 3
+        max: 3
+        required: false

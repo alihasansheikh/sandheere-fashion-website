@@ -1,0 +1,13 @@
+name: Makhmal
+order: 3
+summary: Rich makhmal velvet dirac for evenings, weddings and cooler months.
+description: Makhmal is our velvet dirac. It has a deep colour and a weight that suits evenings, wedding
+  guests and cooler weather.
+fabric: Makhmal velvet
+priceFrom: 60
+cover: ../../assets/designs/SF-MK-001.jpg
+palette:
+- '#0F4F4A'
+- '#1C7A6F'
+- '#E8C27A'
+pattern: geometric

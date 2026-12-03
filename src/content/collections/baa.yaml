@@ -1,0 +1,13 @@
+name: Half baa and full baa
+order: 5
+summary: Half baa and full baa styles, in a range of prints and colours.
+description: We stock both half baa and full baa. Message us on WhatsApp for photos of the designs in
+  the shop today.
+fabric: Chiffon and hareer
+priceFrom: 60
+cover: ../../assets/designs/SF-HR-003.jpg
+palette:
+- '#7A1E1E'
+- '#B8402F'
+- '#E8C27A'
+pattern: paisley

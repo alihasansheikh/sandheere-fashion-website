@@ -1,0 +1,13 @@
+name: Hareer
+order: 2
+summary: Smooth, light hareer with a soft sheen, for everyday wear and visits.
+description: Hareer is light and smooth with a gentle sheen. It drapes well and is comfortable for long
+  days, which makes it a favourite for everyday wear, family visits and gatherings.
+fabric: Hareer
+priceFrom: 60
+cover: ../../assets/designs/SF-HR-005.jpg
+palette:
+- '#3C1A6E'
+- '#6B3FA0'
+- '#E8C27A'
+pattern: paisley
