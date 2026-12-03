@@ -47,9 +47,10 @@ const breadcrumb = {
     <a class="btn btn-whatsapp" href={ask} target="_blank" rel="noopener"><Icon name="whatsapp" /> Get the latest {category.data.name} designs</a>
   </section>
 
-  <section class="wrap section designs-section" aria-label={`${category.data.name} designs`}>
+  <section class="wrap section designs-section" aria-labelledby="designs-title">
+    <h2 id="designs-title" class="visually-hidden">{category.data.name} designs</h2>
     {designs.length > 0 ? (
-      <div class="designs">
+      <div class="designs" data-reveal>
         {designs.map((d) => (
           <DesignCard
             code={d.id}
@@ -72,17 +73,17 @@ const breadcrumb = {
 </Base>
 
 <style>
-  .crumbs { font-size: var(--step--1); color: var(--text-soft); margin-bottom: 1rem; }
-  .page-head h1 { color: var(--heading); }
-  .page-head .facts { font-size: var(--step-0); font-weight: 600; color: var(--gold); margin-bottom: 1.6rem; }
+  .crumbs { font-size: var(--step--1); color: var(--ink-soft); margin-bottom: 1rem; }
+  .page-head h1 { color: var(--ink); }
+  .page-head .facts { font-size: var(--step-0); font-weight: 600; color: var(--brand); margin-bottom: 1.6rem; }
   .designs-section { padding-top: 1rem; }
   .designs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 2vw, 2rem); }
-  .note { margin-top: 3rem; color: var(--text-soft); }
+  .note { margin-top: 3rem; color: var(--ink-soft); }
   .tabs { margin-bottom: 2rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem; width: max-content; }
-  .tabs a { display: inline-block; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 500; white-space: nowrap; }
-  .tabs a:hover { border-color: var(--gold); color: var(--gold); }
-  .tabs a[aria-current='page'] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .tabs a { display: inline-block; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .tabs a:hover { border-color: var(--brand); color: var(--brand); }
+  .tabs a[aria-current='page'] { background: var(--brand); border-color: var(--brand); color: #fff; }
   @media (max-width: 560px) { .designs { grid-template-columns: repeat(2, 1fr); } }
 </style>

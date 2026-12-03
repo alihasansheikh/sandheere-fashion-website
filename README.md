@@ -71,4 +71,17 @@ To use a custom domain, open the Worker's **Settings > Domains & Routes** and ad
 
 ## Logo
 
-The owner's logo lives in `public/brand/`. `logo-mark.webp`, `logo-word.webp` and `logo-full.webp` are cut from the original with a transparent background, and their pink is lifted slightly so they stand out on the dark plum. `logo.png` (the original colours on off-white) is the logo Google sees. The favicons in `public/` use the SF monogram.
+The owner's logo lives in `public/brand/`. `logo-mark.webp`, `logo-word.webp` and `logo-full.webp` are cut from the original with a transparent background, in its original magenta. `logo.png` is the logo Google sees. The favicons in `public/` use the SF monogram.
+
+## Look and animations
+
+The site uses a light theme built from the logo: magenta (`--brand`) on white, with blush pink bands. Colours and type sizes are set once in `src/styles/global.css`. Headings use Kalnia, body text uses Figtree.
+
+Animations come from [React Bits](https://reactbits.dev) (MIT + Commons Clause). The original component sources are in `src/components/reactbits/`, and the small wrappers that set them up for this site are in `src/components/islands/`:
+
+- `HeroStack`: the stack of dirac photos on the home page that swap by themselves (CardSwap). Change which photos appear in `src/components/Hero.astro`.
+- `HeroHeadline`: "Somali dirac for the aroos / Eid / every day / your shop" (RotatingText).
+- `ThreadWaves`: the fine flowing lines behind the hero (Waves).
+- `MagnetButton`: the WhatsApp button that leans toward the pointer (Magnet).
+
+Product rows also rise into place as they scroll into view (`data-reveal`). Every animation is switched off for visitors whose phone or computer is set to reduce motion.
