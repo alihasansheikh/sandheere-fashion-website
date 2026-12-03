@@ -13,7 +13,7 @@ interface Props { category: CollectionEntry<'categories'> }
 const { category } = Astro.props;
 const designs = (await getCollection('designs'))
   .filter((d) => d.data.collection === category.id || d.data.alsoIn.includes(category.id))
-  .sort((a, b) => Number(b.data.isNew) - Number(a.data.isNew) || Number(a.data.collection !== category.id) - Number(b.data.collection !== category.id) || a.id.localeCompare(b.id));
+  .sort((a, b) => Number(b.data.isNew) - Number(a.data.isNew) || Number(a.data.collection !== category.id) - Number(b.data.collection !== category.id) || a.data.code.localeCompare(b.data.code));
 const all = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
 const names = Object.fromEntries(all.map((c) => [c.id, c.data.name]));
 const ask = whatsappLink(`Salaam, please send me the latest ${category.data.name} designs and prices.`);
@@ -52,16 +52,7 @@ const breadcrumb = {
     {designs.length > 0 ? (
       <div class="designs" data-reveal>
         {designs.map((d) => (
-          <DesignCard
-            code={d.id}
-            name={d.data.name}
-            collectionName={names[d.data.collection]}
-            image={d.data.image}
-            colors={d.data.colors}
-            pattern={d.data.pattern}
-            isNew={d.data.isNew}
-            sample={d.data.sample}
-          />
+          <DesignCard code={d.data.code} name={d.data.name} collectionName={names[d.data.collection] ?? category.data.name} image={d.data.image} isNew={d.data.isNew} />
         ))}
       </div>
     ) : (

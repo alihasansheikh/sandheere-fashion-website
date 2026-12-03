@@ -1,0 +1,12 @@
+name: Gorgorad
+order: 7
+summary: Underskirts to wear under your dirac, sold alone or with a set.
+description: Gorgorad is the underskirt worn beneath a dirac. Choose one to match a dirac from the shop,
+  or buy it on its own.
+fabric: Satin and cotton blends
+priceFrom: 60
+palette:
+- '#5A0F3C'
+- '#8E1452'
+- '#E8C27A'
+pattern: plain

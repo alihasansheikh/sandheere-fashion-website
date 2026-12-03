@@ -1,0 +1,13 @@
+name: Handwork and embroidery
+order: 9
+summary: Dirac with handwork and embroidered details for special occasions.
+description: For Eid, weddings and special days, these dirac carry handwork and embroidery. We also take
+  custom tailoring orders. Tell us the colour and design you have in mind.
+fabric: Chiffon, hareer and makhmal
+priceFrom: 60
+cover: ../../assets/designs/SF-MH-002.jpg
+palette:
+- '#1A0716'
+- '#3A1233'
+- '#E2B866'
+pattern: border

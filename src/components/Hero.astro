@@ -6,16 +6,27 @@ import HeroStack from './islands/HeroStack';
 import ThreadWaves from './islands/ThreadWaves';
 import MagnetButton from './islands/MagnetButton';
 import Icon from './Icon.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
 import { site, whatsappLink } from '../data/site';
 
-const stack = [
-  { code: 'SF-MH-002', collection: 'Makhmal with handwork', alt: 'Ruby red makhmal dirac with gold handwork' },
-  { code: 'SF-HR-005', collection: 'Hareer', alt: 'Orange and black floral hareer dirac' },
-  { code: 'SF-FR-001', collection: 'Fransawe', alt: 'Amber and gold floral Fransawe dirac' },
-  { code: 'SF-MH-007', collection: 'Makhmal with handwork', alt: 'Royal blue striped makhmal dirac with gold' },
-  { code: 'SF-MK-001', collection: 'Makhmal', alt: 'Emerald velvet dirac with gold paisley' },
-  { code: 'SF-HR-003', collection: 'Hareer', alt: 'White hareer dirac with orange blooms' },
-].map((s) => ({ ...s, src: `/designs/${s.code}.jpg`, srcSm: `/designs/${s.code}-sm.jpg` }));
+// The card stack shows every design the owner ticks "Show in the home page card stack" for.
+const all = await getCollection('designs');
+const names = Object.fromEntries((await getCollection('categories')).map((c) => [c.id, c.data.name]));
+const picked = all.filter((d) => d.data.hero).sort((a, b) => a.data.code.localeCompare(b.data.code));
+const heroDesigns = (picked.length ? picked : all).slice(0, 8);
+const stack = await Promise.all(
+  heroDesigns.map(async (d) => {
+    const [sm, lg] = await Promise.all([440, 800].map((width) => getImage({ src: d.data.image, width: Math.min(width, d.data.image.width), format: 'webp', quality: 78 })));
+    return {
+      code: d.data.code,
+      collection: names[d.data.collection] ?? '',
+      alt: `${names[d.data.collection] ?? 'Dirac'}: ${d.data.name}`,
+      src: lg.src,
+      srcSm: sm.src,
+    };
+  }),
+);
 
 const wa = whatsappLink('Salaam, what new designs came in today?');
 ---

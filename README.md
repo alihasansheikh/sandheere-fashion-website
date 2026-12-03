@@ -3,7 +3,7 @@
 Business website for **Sandheere Fashion**, a Somali dirac shop in Souk Somali, Al Ras, Deira, Dubai (since 2003).
 It is a showcase site: no cart or online payment. Every "buy" action opens WhatsApp with a pre-written message.
 
-Built with [Astro](https://astro.build) as a static site. Theme: "Habeen Aroos" (plum, gold and magenta, Bodoni Moda + Figtree, henna linework). Colours live in `src/styles/global.css`. No database and no server: it can be hosted free on Vercel, Netlify or Cloudflare Pages.
+Built with [Astro](https://astro.build) as a static site and hosted free on Cloudflare. No database and no server. The owner manages designs and collections from a private admin page at `/admin/` (see below).
 
 ## Pages
 
@@ -27,25 +27,38 @@ npm run build    # outputs the static site to dist/
 
 ## Everyday edits
 
-| To change | Edit this file |
+### From the admin page (for the owner)
+
+Open `/admin/` on the live site and sign in. There the owner can:
+
+- add a design: photo, code, short description, collection, and whether it shows as New, Featured or in the home page photo stack;
+- edit or delete a design;
+- edit a collection's name, text, starting price and cover photo.
+
+Each save is a commit to `main`, and Cloudflare rebuilds the site about a minute later. Photos are shrunk to WebP in the browser before upload, then resized again for each screen at build time.
+Sign-in setup is in [`docs/admin-setup.md`](docs/admin-setup.md). The admin page is [Sveltia CMS](https://sveltiacms.app), configured in `public/admin/config.yml` and copied from `node_modules` at build time by `scripts/copy-cms.mjs`.
+
+### In the code
+
+| To change | Edit this |
 | --- | --- |
 | Phone, WhatsApp, address, hours, map pin, countries | `src/data/site.ts` |
-| Collections (names, descriptions, starting prices) | `src/content/collections.yaml` |
-| Designs shown on collection pages | `src/content/designs.yaml` |
+| Collections (one file each) | `src/content/collections/<id>.yaml` |
+| Designs (one file each) | `src/content/designs/<CODE>.yaml`, photo in `src/assets/designs/` |
 | FAQ questions and answers | `src/data/faq.ts` |
 
-### Add a new design
+A design file looks like this. The image path is relative to the file.
 
-1. Save the photo in `public/designs/` twice, named by its code: `SF-FR-005.jpg` about 800px wide and
-   `SF-FR-005-sm.jpg` about 440px wide. Tall portrait photos (like the shop's display-stand photos) look best.
-2. Add a line to `src/content/designs.yaml`:
-
-   ```yaml
-   - { id: SF-FR-005, collection: fransawe, alsoIn: [baa], name: Gold and green floral, image: /designs/SF-FR-005.jpg, isNew: true }
-   ```
-
-3. Commit and push. The host rebuilds the site automatically.
-
+```yaml
+code: SF-FR-005
+name: Gold and green floral
+collection: fransawe
+alsoIn: [baa]
+image: ../../assets/designs/SF-FR-005.jpg
+isNew: true
+featured: false
+hero: false
+```
 
 Design codes follow `SF-<range>-<number>`: FR Fransawe, HR Hareer, MK Makhmal, MH Makhmal with handwork, AR Aroos, GG Gorgorad, GB Garbasaar.
 A design can appear in more than one collection with `alsoIn` (all current photos are full baa, so they also show under Half baa and full baa).
@@ -79,7 +92,7 @@ The site uses a light theme built from the logo: magenta (`--brand`) on white, w
 
 Animations come from [React Bits](https://reactbits.dev) (MIT + Commons Clause). The original component sources are in `src/components/reactbits/`, and the small wrappers that set them up for this site are in `src/components/islands/`:
 
-- `HeroStack`: the stack of dirac photos on the home page that swap by themselves (CardSwap). Change which photos appear in `src/components/Hero.astro`.
+- `HeroStack`: the stack of dirac photos on the home page that swap by themselves (CardSwap). It shows the designs marked `hero: true` ("Show in the swapping photo stack" on the admin page).
 - `HeroHeadline`: "Somali dirac for the aroos / Eid / every day / your shop" (RotatingText).
 - `ThreadWaves`: the fine flowing lines behind the hero (Waves).
 - `MagnetButton`: the WhatsApp button that leans toward the pointer (Magnet).
