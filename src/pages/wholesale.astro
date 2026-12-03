@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Motif from '../components/Motif.astro';
 import { site, whatsappLink } from '../data/site';
 
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
@@ -38,10 +37,9 @@ const waList = whatsappLink('Salaam, I would like your wholesale price list and 
   </section>
 
   <section class="process" aria-labelledby="process-title">
-    <Motif />
     <div class="wrap section">
       <h2 id="process-title">How a wholesale order works</h2>
-      <ol class="steps">
+      <ol class="steps" data-reveal>
         <li><h3>Send your list</h3><p>Tell us the designs, colours and quantities you want, and which country you are shipping to.</p></li>
         <li><h3>Get your price and pay the deposit</h3><p>We confirm the price for your quantity. Your deposit reserves the stock.</p></li>
         <li><h3>We prepare and pack</h3><p>We gather your designs and pack your order in cartons.</p></li>
@@ -153,35 +151,39 @@ const waList = whatsappLink('Salaam, I would like your wholesale price list and 
   .terms-section { padding-top: 1rem; }
   .terms { margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: clamp(2rem, 5vw, 4rem); }
   .terms div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
-  .terms dt { font-weight: 700; color: var(--gold); margin-bottom: 0.25rem; }
+  .terms dt { font-weight: 700; color: var(--brand); margin-bottom: 0.25rem; }
   .terms dd { margin: 0; }
 
-  .process { background: var(--bg-deep); color: var(--text); border-block: 1px solid var(--line); }
+  .process { background: var(--surface); color: var(--ink); }
   .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
-  .steps li { counter-increment: step; border-top: 1px solid var(--gold-deep); padding-top: 1.2rem; }
-  .steps li::before { content: counter(step); font-family: var(--font-display); font-style: italic; font-size: var(--step-3); color: var(--gold); line-height: 1; display: block; margin-bottom: 0.8rem; }
-  .steps p { color: var(--text-soft); }
+  .steps li { counter-increment: step; border-top: 1px solid var(--surface-strong); padding-top: 1.2rem; }
+  .steps li::before {
+    content: counter(step); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem;
+    border-radius: 50%; background: #fff; color: var(--brand);
+    font-family: var(--font-display); font-weight: 600; font-size: var(--step-1);
+  }
+  .steps p { color: var(--ink-soft); }
 
   .chips { list-style: none; padding: 0; margin: 1rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chips li { padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--bg-raised); border: 1px solid var(--line); }
-  .small { font-size: var(--step--1); color: var(--text-soft); }
+  .chips li { padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--surface); }
+  .small { font-size: var(--step--1); color: var(--ink-soft); }
 
-  .enquiry-section { background: var(--bg-raised); }
+  .enquiry-section { background: var(--surface); }
   .enquiry-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .enquiry { background: var(--bg); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--line); display: grid; gap: 1.2rem; }
+  .enquiry { background: #fff; box-shadow: var(--shadow); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--line); display: grid; gap: 1.2rem; }
   .field { display: grid; gap: 0.4rem; border: 0; margin: 0; padding: 0; min-width: 0; }
   .field label, .field legend { font-weight: 600; padding: 0; }
-  .opt { font-weight: 400; color: var(--text-soft); }
+  .opt { font-weight: 400; color: var(--ink-soft); }
   input:not([type='checkbox']):not([type='radio']), select, textarea {
     font: inherit; color: inherit; width: 100%;
-    padding: 0.7rem 0.85rem; border: 1.5px solid var(--line); border-radius: 0.7rem; background: var(--bg-deep);
+    padding: 0.7rem 0.85rem; border: 1.5px solid var(--line); border-radius: 0.7rem; background: var(--paper);
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px rgba(226, 184, 102, 0.25); }
+  input:focus, select:focus, textarea:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px var(--brand-tint); }
   .checks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
   .check { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 400 !important; padding: 0.45rem 0.8rem; border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; }
-  .check:has(input:checked) { border-color: var(--gold); background: rgba(226, 184, 102, 0.12); }
-  .check input { accent-color: var(--gold); }
-  .error { color: #ff8fb3; font-weight: 600; margin: 0; }
+  .check:has(input:checked) { border-color: var(--brand); background: var(--brand-tint); }
+  .check input { accent-color: var(--brand); }
+  .error { color: #b3261e; font-weight: 600; margin: 0; }
   .enquiry button { justify-self: start; }
 
   @media (max-width: 900px) {

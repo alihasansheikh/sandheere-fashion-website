@@ -31,7 +31,7 @@ const schema = {
 </Base>
 
 <style>
-  .page-head h1 { color: var(--heading); }
+  .page-head h1 { color: var(--ink); }
   .faq { padding-top: 0; max-width: 48rem; margin-inline: auto; margin-left: max(var(--gutter), calc((100% - var(--max)) / 2)); }
   details { border-top: 1px solid var(--line); }
   details:last-of-type { border-bottom: 1px solid var(--line); }
@@ -39,13 +39,13 @@ const schema = {
   summary::-webkit-details-marker { display: none; }
   summary::after {
     content: ''; position: absolute; right: 0.4rem; top: 50%; width: 0.7rem; height: 0.7rem;
-    border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand);
     transform: translateY(-70%) rotate(45deg); transition: transform 0.2s ease;
   }
   details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
-  summary h2 { font-size: var(--step-1); margin: 0; color: var(--heading); }
-  summary:hover h2 { color: var(--gold); }
-  details p { padding-bottom: 1.2rem; margin: 0; color: var(--text-soft); }
+  summary h2 { font-size: var(--step-1); margin: 0; color: var(--ink); }
+  summary:hover h2 { color: var(--brand); }
+  details p { padding-bottom: 1.2rem; margin: 0; color: var(--ink-soft); }
   .ask { margin-top: 2.5rem; }
   @media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
 </style>

@@ -1,0 +1,84 @@
+---
+// Home page hero. Three React Bits pieces, one moment: flowing threads behind,
+// a rotating headline, and a stack of real dirac photos that swap on their own.
+import HeroHeadline from './islands/HeroHeadline';
+import HeroStack from './islands/HeroStack';
+import ThreadWaves from './islands/ThreadWaves';
+import MagnetButton from './islands/MagnetButton';
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '../data/site';
+
+const stack = [
+  { code: 'SF-MH-002', collection: 'Makhmal with handwork', alt: 'Ruby red makhmal dirac with gold handwork' },
+  { code: 'SF-HR-005', collection: 'Hareer', alt: 'Orange and black floral hareer dirac' },
+  { code: 'SF-FR-001', collection: 'Fransawe', alt: 'Amber and gold floral Fransawe dirac' },
+  { code: 'SF-MH-007', collection: 'Makhmal with handwork', alt: 'Royal blue striped makhmal dirac with gold' },
+  { code: 'SF-MK-001', collection: 'Makhmal', alt: 'Emerald velvet dirac with gold paisley' },
+  { code: 'SF-HR-003', collection: 'Hareer', alt: 'White hareer dirac with orange blooms' },
+].map((s) => ({ ...s, src: `/designs/${s.code}.jpg`, srcSm: `/designs/${s.code}-sm.jpg` }));
+
+const wa = whatsappLink('Salaam, what new designs came in today?');
+---
+<section class="hero">
+  <div class="threads" aria-hidden="true"><ThreadWaves client:idle /></div>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <HeroHeadline client:idle lead="Somali dirac for" endings={['the aroos', 'Eid', 'every day', 'your shop']} />
+      <p class="lede">
+        Fransawe, hareer and makhmal dirac with gorgorad and garbasaar to match. In Souk Somali, Deira,
+        since {site.founded}, with new prints twice a week.
+      </p>
+      <div class="btn-row">
+        <MagnetButton client:visible>
+          <a class="btn btn-whatsapp" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ask what came in today</a>
+        </MagnetButton>
+        <a class="btn btn-ghost" href="/collections/">See the collections</a>
+      </div>
+      <ul class="facts">
+        <li><Icon name="pin" /> {site.address.shop}, {site.address.area}</li>
+        <li><Icon name="clock" /> {site.hours.label}</li>
+        <li><Icon name="box" /> Wholesale from {site.wholesale.moq} pieces</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <HeroStack client:load items={stack} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(2.5rem, 1.5rem + 4vw, 5rem); }
+  .threads { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .threads :global(.waves) { pointer-events: auto; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+
+  .copy :global(.hero-title) { font-size: var(--step-4); line-height: 1.02; margin-bottom: 1.4rem; max-width: 12ch; }
+  .copy :global(.hero-lead) { display: block; }
+  .copy :global(.hero-rotate) { color: var(--brand); display: inline-flex; overflow: hidden; padding-bottom: 0.08em; }
+  .lede { margin-bottom: 2rem; }
+  .copy :global(.magnet-wrap) { display: inline-block; }
+
+  .facts { list-style: none; margin: 2.25rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; color: var(--ink-soft); font-size: var(--step--1); }
+  .facts li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .facts :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--brand); flex: none; }
+
+  .stack { position: relative; min-height: 32rem; display: grid; place-items: center; }
+  .stack :global(.hero-stack) { width: 100%; max-width: 34rem; }
+  .stack :global(.hs-card) { position: relative; margin: 0; width: 100%; height: 100%; }
+  .stack :global(.hs-card img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+  .stack :global(.hs-card figcaption) {
+    position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem;
+    display: flex; flex-direction: column; gap: 0.1rem;
+    padding: 0.5rem 0.75rem; border-radius: 0.8rem;
+    background: rgba(255, 251, 253, 0.92); color: var(--ink);
+    font-size: 0.8rem; line-height: 1.2;
+  }
+  .stack :global(.hs-col) { font-weight: 600; }
+  .stack :global(.hs-code) { color: var(--ink-soft); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .stack { min-height: 21rem; order: -1; margin-bottom: -0.5rem; }
+    .copy :global(.hero-title) { max-width: 14ch; }
+  }
+</style>

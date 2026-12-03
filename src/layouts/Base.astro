@@ -53,6 +53,7 @@ const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -61,7 +62,7 @@ const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
     <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#22091f" />
+    <meta name="theme-color" content="#fffbfd" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -83,6 +84,19 @@ const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
     <a class="float-wa" href={whatsappLink('Salaam Sandheere Fashion, I found you on your website.')} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
       <Icon name="whatsapp" />
     </a>
+    <script>
+      // Reveal product rows as they scroll into view (see [data-reveal] in global.css).
+      const rows = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      rows.forEach((row) => [...row.children].forEach((el, i) => (el as HTMLElement).style.setProperty('--i', String(Math.min(i, 6)))));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        rows.forEach((row) => io.observe(row));
+      } else {
+        rows.forEach((row) => row.classList.add('in'));
+      }
+    </script>
   </body>
 </html>
 
@@ -92,9 +106,9 @@ const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
     display: none; place-items: center;
     width: 3.5rem; height: 3.5rem; border-radius: 50%;
     background: var(--whatsapp); color: #fff;
-    box-shadow: 0 10px 24px -8px rgba(31, 157, 85, 0.6);
+    box-shadow: var(--shadow);
   }
   .float-wa :global(svg) { width: 1.9rem; height: 1.9rem; }
-  .float-wa:hover { color: #fff; background: #17834a; }
+  .float-wa:hover { color: #fff; background: var(--whatsapp-deep); }
   @media (max-width: 720px) { .float-wa { display: grid; } }
 </style>
