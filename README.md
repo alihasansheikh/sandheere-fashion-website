@@ -31,9 +31,8 @@ npm run build    # outputs the static site to dist/
 
 Open `/admin/` on the live site and sign in. There the owner can:
 
-- add a design: photo, code, short description, collection, and whether it shows as New, Featured or in the home page photo stack;
-- edit or delete a design;
-- edit a collection's name, text, starting price and cover photo.
+- open a collection and add, remove or reorder its designs (photo and short description; the design code is made automatically), and whether it shows as New, Featured or in the home page photo stack;
+- add or delete a whole collection, and edit its name, text and starting price.
 
 Each save is a commit to `main`, and Cloudflare rebuilds the site about a minute later. Photos are shrunk to WebP in the browser before upload, then resized again for each screen at build time.
 Sign-in setup is in [`docs/admin-setup.md`](docs/admin-setup.md). The admin page is [Sveltia CMS](https://sveltiacms.app), configured in `public/admin/config.yml` and copied from `node_modules` at build time by `scripts/copy-cms.mjs`.
@@ -43,24 +42,26 @@ Sign-in setup is in [`docs/admin-setup.md`](docs/admin-setup.md). The admin page
 | To change | Edit this |
 | --- | --- |
 | Phone, WhatsApp, address, hours, map pin, countries | `src/data/site.ts` |
-| Collections (one file each) | `src/content/collections/<id>.yaml` |
-| Designs (one file each) | `src/content/designs/<CODE>.yaml`, photo in `src/assets/designs/` |
+| Collections and their designs (one file per collection, designs under `items`) | `src/content/collections/<id>.yaml`, photos in `src/assets/designs/` |
 | FAQ questions and answers | `src/data/faq.ts` |
 
-A design file looks like this. The image path is relative to the file.
+A collection file lists its designs under `items`, in the order they show on the site. Image paths are relative to the file.
 
 ```yaml
-code: SF-FR-005
-name: Gold and green floral
-collection: fransawe
-alsoIn: [baa]
-image: ../../assets/designs/SF-FR-005.jpg
-isNew: true
-featured: false
-hero: false
+name: Fransawe
+priceFrom: 60
+items:
+  - image: ../../assets/designs/SF-FR-005.jpg
+    name: Gold and green floral
+    isNew: true
+    featured: false   # show in "Featured designs" on the home page
+    hero: false       # show in the moving photo stack on the home page
+    code: SF-FR-005
 ```
 
 Design codes follow `SF-<range>-<number>`: FR Fransawe, HR Hareer, MK Makhmal, MH Makhmal with handwork, AR Aroos, GG Gorgorad, GB Garbasaar.
+The same photo can be listed in more than one collection (all current photos also sit under Half baa and full baa); it shows once in the home page sections.
+Designs added from the admin page have no typed code. They get a random `ref`, and the site builds the code from it (for example `SF-HR-7C2E`), so the owner only adds a photo and a short description.
 A design can appear in more than one collection with `alsoIn` (all current photos are full baa, so they also show under Half baa and full baa).
 
 ## Search engines

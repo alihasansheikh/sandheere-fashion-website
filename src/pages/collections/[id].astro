@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import DesignCard from '../../components/DesignCard.astro';
 import Icon from '../../components/Icon.astro';
 import { site, whatsappLink } from '../../data/site';
+import { designsOf } from '../../lib/designs';
 
 export async function getStaticPaths() {
   const categories = await getCollection('categories');
@@ -11,9 +12,7 @@ export async function getStaticPaths() {
 }
 interface Props { category: CollectionEntry<'categories'> }
 const { category } = Astro.props;
-const designs = (await getCollection('designs'))
-  .filter((d) => d.data.collection === category.id || d.data.alsoIn.includes(category.id))
-  .sort((a, b) => Number(b.data.isNew) - Number(a.data.isNew) || Number(a.data.collection !== category.id) - Number(b.data.collection !== category.id) || a.data.code.localeCompare(b.data.code));
+const designs = designsOf(category);
 const all = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
 const names = Object.fromEntries(all.map((c) => [c.id, c.data.name]));
 const ask = whatsappLink(`Salaam, please send me the latest ${category.data.name} designs and prices.`);
@@ -43,7 +42,7 @@ const breadcrumb = {
     <nav aria-label="Breadcrumb" class="crumbs"><a href="/collections/">Collections</a> / <span aria-current="page">{category.data.name}</span></nav>
     <h1>{category.data.name}</h1>
     <p>{category.data.description}</p>
-    <p class="facts">{category.data.fabric}. Free size. From AED {category.data.priceFrom.toLocaleString('en-US')}.</p>
+    <p class="facts">{[category.data.fabric, 'Free size', category.data.priceFrom ? `From AED ${category.data.priceFrom.toLocaleString('en-US')}` : ''].filter(Boolean).join('. ')}.</p>
     <a class="btn btn-whatsapp" href={ask} target="_blank" rel="noopener"><Icon name="whatsapp" /> Get the latest {category.data.name} designs</a>
   </section>
 
@@ -52,7 +51,7 @@ const breadcrumb = {
     {designs.length > 0 ? (
       <div class="designs" data-reveal>
         {designs.map((d) => (
-          <DesignCard code={d.data.code} name={d.data.name} collectionName={names[d.data.collection] ?? category.data.name} image={d.data.image} isNew={d.data.isNew} />
+          <DesignCard code={d.code} name={d.name} collectionName={d.collectionName} image={d.image} isNew={d.isNew} />
         ))}
       </div>
     ) : (

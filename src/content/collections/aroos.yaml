@@ -1,8 +1,8 @@
 name: Aroos dirac
 order: 4
 summary: Bridal dirac with handwork and embroidery, from AED 900.
-description: Aroos dirac is made for the bride. These pieces carry handwork and embroidery, and we can
-  tailor a design for your wedding. Bridal dirac starts from AED 900 and goes up to AED 1,700.
+description: Aroos dirac is made for the bride. These pieces carry handwork and embroidery, and we can tailor a
+  design for your wedding. Bridal dirac starts from AED 900 and goes up to AED 1,700.
 fabric: Chiffon and makhmal with handwork
 priceFrom: 900
 palette:
@@ -10,3 +10,4 @@ palette:
 - '#FFF6E2'
 - '#B8862F'
 pattern: border
+items: []

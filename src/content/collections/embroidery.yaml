@@ -1,8 +1,8 @@
 name: Handwork and embroidery
 order: 9
 summary: Dirac with handwork and embroidered details for special occasions.
-description: For Eid, weddings and special days, these dirac carry handwork and embroidery. We also take
-  custom tailoring orders. Tell us the colour and design you have in mind.
+description: For Eid, weddings and special days, these dirac carry handwork and embroidery. We also take custom
+  tailoring orders. Tell us the colour and design you have in mind.
 fabric: Chiffon, hareer and makhmal
 priceFrom: 60
 cover: ../../assets/designs/SF-MH-002.jpg
@@ -11,3 +11,76 @@ palette:
 - '#3A1233'
 - '#E2B866'
 pattern: border
+items:
+- image: ../../assets/designs/SF-MH-001.jpg
+  name: Black and gold leaf print with handwork
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-001
+- image: ../../assets/designs/SF-MH-002.jpg
+  name: Ruby red with gold handwork
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-002
+- image: ../../assets/designs/SF-MH-003.jpg
+  name: Bronze leaf print with saffron
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-003
+- image: ../../assets/designs/SF-MH-004.jpg
+  name: Wine red with gold vines
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-004
+- image: ../../assets/designs/SF-MH-005.jpg
+  name: Brown and plum floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-005
+- image: ../../assets/designs/SF-MH-006.jpg
+  name: Emerald and gold floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-006
+- image: ../../assets/designs/SF-MH-007.jpg
+  name: Royal blue stripe with gold
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-007
+- image: ../../assets/designs/SF-MH-008.jpg
+  name: Teal and copper with handwork
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-008
+- image: ../../assets/designs/SF-MH-009.jpg
+  name: Green and gold stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-009
+- image: ../../assets/designs/SF-MH-010.jpg
+  name: Caramel stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-010
+- image: ../../assets/designs/SF-MH-011.jpg
+  name: Burgundy stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-011
+- image: ../../assets/designs/SF-MH-012.jpg
+  name: Black and gold stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-012

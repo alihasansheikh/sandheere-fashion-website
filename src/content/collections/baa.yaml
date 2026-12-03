@@ -1,8 +1,7 @@
 name: Half baa and full baa
 order: 5
 summary: Half baa and full baa styles, in a range of prints and colours.
-description: We stock both half baa and full baa. Message us on WhatsApp for photos of the designs in
-  the shop today.
+description: We stock both half baa and full baa. Message us on WhatsApp for photos of the designs in the shop today.
 fabric: Chiffon and hareer
 priceFrom: 60
 cover: ../../assets/designs/SF-HR-003.jpg
@@ -11,3 +10,142 @@ palette:
 - '#B8402F'
 - '#E8C27A'
 pattern: paisley
+items:
+- image: ../../assets/designs/SF-FR-001.jpg
+  name: Amber and gold floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-FR-001
+- image: ../../assets/designs/SF-FR-002.jpg
+  name: Olive and gold floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-FR-002
+- image: ../../assets/designs/SF-FR-003.jpg
+  name: Champagne and brown floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-FR-003
+- image: ../../assets/designs/SF-HR-001.jpg
+  name: Pearl with red brushstrokes
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-001
+- image: ../../assets/designs/SF-HR-002.jpg
+  name: Black and white floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-002
+- image: ../../assets/designs/SF-HR-003.jpg
+  name: White with orange blooms
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-003
+- image: ../../assets/designs/SF-HR-004.jpg
+  name: Turquoise and brown floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-004
+- image: ../../assets/designs/SF-HR-005.jpg
+  name: Orange and black floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-005
+- image: ../../assets/designs/SF-HR-006.jpg
+  name: Red and black floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-006
+- image: ../../assets/designs/SF-MH-001.jpg
+  name: Black and gold leaf print with handwork
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-001
+- image: ../../assets/designs/SF-MH-002.jpg
+  name: Ruby red with gold handwork
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-002
+- image: ../../assets/designs/SF-MH-003.jpg
+  name: Bronze leaf print with saffron
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-003
+- image: ../../assets/designs/SF-MH-004.jpg
+  name: Wine red with gold vines
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-004
+- image: ../../assets/designs/SF-MH-005.jpg
+  name: Brown and plum floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-005
+- image: ../../assets/designs/SF-MH-006.jpg
+  name: Emerald and gold floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-006
+- image: ../../assets/designs/SF-MH-007.jpg
+  name: Royal blue stripe with gold
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-007
+- image: ../../assets/designs/SF-MH-008.jpg
+  name: Teal and copper with handwork
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-008
+- image: ../../assets/designs/SF-MH-009.jpg
+  name: Green and gold stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-009
+- image: ../../assets/designs/SF-MH-010.jpg
+  name: Caramel stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-010
+- image: ../../assets/designs/SF-MH-011.jpg
+  name: Burgundy stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-011
+- image: ../../assets/designs/SF-MH-012.jpg
+  name: Black and gold stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-012
+- image: ../../assets/designs/SF-MK-001.jpg
+  name: Emerald velvet with gold paisley
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MK-001
+- image: ../../assets/designs/SF-MK-002.jpg
+  name: Black velvet with gold paisley
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MK-002
