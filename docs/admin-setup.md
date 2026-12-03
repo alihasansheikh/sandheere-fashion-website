@@ -29,11 +29,9 @@ signs people in on the site's behalf.
 1. Open https://github.com/sveltia/sveltia-cms-additions and press **Deploy to Cloudflare**.
    It asks for one value, `ADMIN_SECRET`. Make a long random password for it (a password manager
    can generate one) and keep it safe. It unlocks the setup wizard.
-2. When it finishes, copy the Worker's address, which looks like
-   `https://sveltia-cms-additions.<something>.workers.dev`, and send it to Claude. Claude adds it
-   to `public/admin/config.yml`. In that file, the two commented lines `auth_type: additions`
-   and `base_url:` get turned on.
-3. Once that change is live, open `/admin/`, choose **Use Admin Secret** and paste the secret.
+2. Done: the Worker runs at `https://sveltia-cms-additions.alihasansheikh01.workers.dev`, and
+   `public/admin/config.yml` points to it (`auth_type: additions` and `base_url`).
+3. Once this change is live, open `/admin/`, choose **Use Admin Secret** and paste the secret.
    The wizard:
    - creates your admin account;
    - registers a GitHub App for the site and asks you to install it. Choose

@@ -5,10 +5,10 @@ backend:
   name: github
   repo: alihasansheikh/sandheere-fashion-website
   branch: main
-  # Sign-in for the owner without a GitHub account: deploy Sveltia CMS Additions to Cloudflare,
-  # then uncomment these two lines and set base_url to that Worker's address (see docs/admin-setup.md).
-  # auth_type: additions
-  # base_url: https://sveltia-cms-additions.<your-subdomain>.workers.dev
+  # Sign-in for the owner without a GitHub account, through Sveltia CMS Additions on Cloudflare
+  # (see docs/admin-setup.md).
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.alihasansheikh01.workers.dev
   commit_messages:
     create: 'Add {{collection}} "{{slug}}" from the admin page'
     update: 'Update {{collection}} "{{slug}}" from the admin page'
