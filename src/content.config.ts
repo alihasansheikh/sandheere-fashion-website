@@ -25,19 +25,36 @@ const shopCollections = defineCollection({
     }),
 });
 
+// Two-letter range used in design codes like SF-FR-004.
+const codePrefix: Record<string, string> = {
+  fransawe: 'FR', hareer: 'HR', makhmal: 'MK', embroidery: 'MH', aroos: 'AR',
+  gorgorad: 'GG', garbasaar: 'GB', baa: 'BA', malhees: 'ML',
+};
+
 const designs = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/designs' }),
   schema: ({ image }) =>
-    z.object({
-      code: z.string(),
-      name: z.string(),
-      collection: z.string(),
-      alsoIn: z.array(z.string()).nullish().transform((v) => v ?? []),
-      image: image(),
-      featured: z.boolean().default(false),
-      hero: z.boolean().default(false),
-      isNew: z.boolean().default(false),
-    }),
+    z
+      .object({
+        // Older designs have a hand-typed code. Designs added from the admin page get a random
+        // `ref` instead, and their code is made from it, for example SF-FR-7C2E.
+        code: z.string().nullish(),
+        ref: z.string().nullish(),
+        added: z.coerce.date().nullish(),
+        name: z.string(),
+        collection: z.string(),
+        alsoIn: z.array(z.string()).nullish().transform((v) => v ?? []),
+        image: image(),
+        featured: z.boolean().default(false),
+        hero: z.boolean().default(false),
+        isNew: z.boolean().default(false),
+      })
+      .transform(({ code, ref, ...d }) => ({
+        ...d,
+        code:
+          code ||
+          `SF-${codePrefix[d.collection] ?? d.collection.slice(0, 2).toUpperCase()}-${(ref || d.name.replace(/[^a-z0-9]/gi, '')).slice(0, 4).toUpperCase()}`,
+      })),
 });
 
 export const collections = { categories: shopCollections, designs };

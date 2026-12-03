@@ -20,6 +20,10 @@ logo:
   src: /brand/logo-mark.webp
 app_title: Sandheere Fashion
 
+# One column only: the side-by-side preview confused more than it helped.
+editor:
+  preview: false
+
 media_folder: src/assets/designs
 public_folder: /src/assets/designs
 
@@ -44,19 +48,20 @@ collections:
   - name: designs
     label: Designs
     label_singular: Design
-    description: Each design is one dirac photo with its code. Add new prints here.
+    description: Every dirac on the website. Press "New" to add one.
     folder: src/content/designs
     extension: yaml
     format: yaml
     create: true
     delete: true
-    identifier_field: code
-    slug: '{{code}}'
-    summary: '{{code}}: {{name}}'
+    identifier_field: name
+    # File names and design codes are made automatically, so the owner never types a code.
+    slug: '{{uuid_short}}'
+    summary: '{{name}}'
     sortable_fields:
-      fields: [code, name, collection]
+      fields: [added, name, collection]
       default:
-        field: code
+        field: added
         direction: descending
     view_filters:
       filters:
@@ -76,34 +81,42 @@ collections:
     media_folder: /src/assets/designs
     public_folder: ../../assets/designs
     fields:
-      - name: code
-        label: Design code
-        hint: 'The code customers quote on WhatsApp, like SF-FR-004. Codes: FR Fransawe, HR Hareer, MK Makhmal, MH Makhmal with handwork, AR Aroos, GG Gorgorad, GB Garbasaar.'
-        widget: string
-        pattern: ['^SF-[A-Z]{2}-[0-9]{3}$', 'Use the form SF-XX-000, for example SF-FR-004']
-      - name: name
-        label: Short description
-        hint: Colours or print, for example "Emerald and gold floral".
-        widget: string
       - name: image
         label: Photo
-        hint: A portrait photo of the dirac works best.
+        hint: Take a photo or choose one from your phone. Standing photos look best.
         widget: image
         choose_url: false
         media_libraries:
           default:
             config:
-              filename_template: '{{fields.code}}'
+              filename_template: 'design-{{uuid_shorter}}'
       - name: collection
-        label: Collection
+        label: Which collection?
         widget: relation
         collection: collections
         value_field: '{{slug}}'
         search_fields: [name]
         display_fields: [name]
+      - name: name
+        label: Short description
+        hint: Colours or print, for example "Red and gold floral".
+        widget: string
+      - name: isNew
+        label: Show a "New" tag
+        widget: boolean
+        default: true
+      - name: featured
+        label: Show on the home page
+        hint: The home page shows four of these.
+        widget: boolean
+        default: false
+      - name: hero
+        label: Show in the moving photos at the top of the home page
+        widget: boolean
+        default: false
       - name: alsoIn
-        label: Also show in
-        hint: Optional. Other collections where this design should appear too, like "Half baa and full baa".
+        label: Also show in (optional)
+        hint: Most people can leave this empty.
         widget: relation
         collection: collections
         value_field: '{{slug}}'
@@ -111,20 +124,10 @@ collections:
         display_fields: [name]
         multiple: true
         required: false
-      - name: isNew
-        label: Show a "New" tag
-        widget: boolean
-        default: true
-      - name: featured
-        label: Show in "Featured designs" on the home page
-        hint: The home page shows four featured designs.
-        widget: boolean
-        default: false
-      - name: hero
-        label: Show in the swapping photo stack at the top of the home page
-        hint: Pick four to eight designs.
-        widget: boolean
-        default: false
+      # Kept out of sight. The design code shown on the site is made from these.
+      - { name: code, widget: hidden }
+      - { name: ref, widget: hidden, default: '{{uuid_shorter}}' }
+      - { name: added, widget: hidden, default: '{{datetime}}' }
 
   - name: collections
     label: Collections
@@ -172,22 +175,10 @@ collections:
         min: 0
       - name: cover
         label: Cover photo
-        hint: Optional. Without one, a fabric pattern is drawn instead.
+        hint: Optional. Without one, a coloured pattern is shown instead.
         widget: image
         required: false
         choose_url: false
-      - name: pattern
-        label: Placeholder pattern
-        hint: Only used when there is no cover photo.
-        widget: select
-        options: [floral, paisley, geometric, border, plain]
-        default: floral
-        required: false
-      - name: palette
-        label: Placeholder colours
-        hint: Only used when there is no cover photo. Three colours.
-        widget: list
-        field: { name: colour, label: Colour, widget: color }
-        min: 3
-        max: 3
-        required: false
+      # Placeholder pattern and colours, drawn only when a collection has no cover photo.
+      - { name: pattern, widget: hidden }
+      - { name: palette, widget: hidden }

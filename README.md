@@ -31,7 +31,7 @@ npm run build    # outputs the static site to dist/
 
 Open `/admin/` on the live site and sign in. There the owner can:
 
-- add a design: photo, code, short description, collection, and whether it shows as New, Featured or in the home page photo stack;
+- add a design: photo, collection, short description (the design code is made automatically), and whether it shows as New, Featured or in the home page photo stack;
 - edit or delete a design;
 - edit a collection's name, text, starting price and cover photo.
 
@@ -61,6 +61,7 @@ hero: false
 ```
 
 Design codes follow `SF-<range>-<number>`: FR Fransawe, HR Hareer, MK Makhmal, MH Makhmal with handwork, AR Aroos, GG Gorgorad, GB Garbasaar.
+Designs added from the admin page have no typed code. They get a random `ref`, and the site builds the code from it (for example `SF-HR-7C2E`), so the owner only picks a photo, a collection and a short description.
 A design can appear in more than one collection with `alsoIn` (all current photos are full baa, so they also show under Half baa and full baa).
 
 ## Search engines
