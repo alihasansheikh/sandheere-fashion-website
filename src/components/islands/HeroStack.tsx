@@ -41,7 +41,7 @@ export default function HeroStack({ items }: Props) {
       delay={4200}
       hoverSpread={0.1}
       dim={0.18}
-      cardRadius={22}
+      cardRadius={12}
       theme="light"
       className="hero-stack"
       label="Dirac designs from the shop. Use the arrow keys to see the next one."

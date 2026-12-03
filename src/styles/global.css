@@ -33,7 +33,7 @@
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
   --max: 76rem;
   --radius: 1.25rem;
-  --radius-arch: 999px 999px var(--radius) var(--radius);
+  --radius-photo: 0.75rem;
   --shadow: 0 24px 48px -28px rgba(42, 13, 36, 0.35), 0 8px 18px -12px rgba(42, 13, 36, 0.18);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -136,8 +136,8 @@ a:hover { color: var(--brand-deep); }
 .prose ul { padding-left: 1.2em; max-width: 64ch; }
 .prose li { margin-bottom: 0.4em; }
 
-/* Photo arch: the doorway shape of the old souk shops, used for product photos. */
-.arch { border-radius: var(--radius-arch); overflow: hidden; background: var(--surface); }
+/* Product photo frame: straight sides with softly rounded corners. */
+.arch { border-radius: var(--radius-photo); overflow: hidden; background: var(--surface); }
 .arch img, .arch svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /*
