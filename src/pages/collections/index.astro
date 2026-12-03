@@ -5,8 +5,9 @@ import Swatch from '../../components/Swatch.astro';
 import Photo from '../../components/Photo.astro';
 
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
-const designs = await getCollection('designs');
-const count = (id: string) => designs.filter((d) => d.data.collection === id || d.data.alsoIn.includes(id)).length;
+const count = (c: (typeof categories)[number]) => c.data.items.length;
+// A collection without a chosen cover uses its first design's photo.
+const coverOf = (c: (typeof categories)[number]) => c.data.cover ?? c.data.items[0]?.image;
 ---
 <Base title="Collections" description="Fransawe, hareer, makhmal and aroos dirac, plus gorgorad, garbasaar and handwork pieces at Sandheere Fashion in Deira, Dubai.">
   <section class="wrap page-head">
@@ -17,12 +18,12 @@ const count = (id: string) => designs.filter((d) => d.data.collection === id || 
   <section class="wrap section list" aria-label="All collections">
     {categories.map((c, i) => (
       <a href={`/collections/${c.id}/`} class:list={['row', { flip: i % 2 === 1 }]}>
-        <div class="arch">{c.data.cover ? <Photo src={c.data.cover} alt="" sizes="16rem" /> : <Swatch uid={`col-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} />}</div>
+        <div class="arch">{coverOf(c) ? <Photo src={coverOf(c)!} alt="" sizes="16rem" /> : <Swatch uid={`col-${c.id}`} colors={c.data.palette} pattern={c.data.pattern} />}</div>
         <div class="text">
           <h2>{c.data.name}</h2>
           <p>{c.data.summary}</p>
-          <p class="facts">{c.data.fabric}. From AED {c.data.priceFrom.toLocaleString('en-US')}.</p>
-          <span class="go">{count(c.id) > 0 ? `View ${count(c.id)} designs` : 'Ask for today’s designs'}</span>
+          <p class="facts">{[c.data.fabric, c.data.priceFrom ? `From AED ${c.data.priceFrom.toLocaleString('en-US')}` : ''].filter(Boolean).join('. ')}.</p>
+          <span class="go">{count(c) > 0 ? `View ${count(c)} designs` : 'Ask for today’s designs'}</span>
         </div>
       </a>
     ))}

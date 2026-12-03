@@ -1,8 +1,8 @@
 name: Makhmal
 order: 3
 summary: Rich makhmal velvet dirac for evenings, weddings and cooler months.
-description: Makhmal is our velvet dirac. It has a deep colour and a weight that suits evenings, wedding
-  guests and cooler weather.
+description: Makhmal is our velvet dirac. It has a deep colour and a weight that suits evenings, wedding guests
+  and cooler weather.
 fabric: Makhmal velvet
 priceFrom: 60
 cover: ../../assets/designs/SF-MK-001.jpg
@@ -11,3 +11,88 @@ palette:
 - '#1C7A6F'
 - '#E8C27A'
 pattern: geometric
+items:
+- image: ../../assets/designs/SF-MH-001.jpg
+  name: Black and gold leaf print with handwork
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-001
+- image: ../../assets/designs/SF-MH-002.jpg
+  name: Ruby red with gold handwork
+  isNew: false
+  featured: true
+  hero: true
+  code: SF-MH-002
+- image: ../../assets/designs/SF-MH-003.jpg
+  name: Bronze leaf print with saffron
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-003
+- image: ../../assets/designs/SF-MH-004.jpg
+  name: Wine red with gold vines
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-004
+- image: ../../assets/designs/SF-MH-005.jpg
+  name: Brown and plum floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-005
+- image: ../../assets/designs/SF-MH-006.jpg
+  name: Emerald and gold floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-006
+- image: ../../assets/designs/SF-MH-007.jpg
+  name: Royal blue stripe with gold
+  isNew: false
+  featured: true
+  hero: true
+  code: SF-MH-007
+- image: ../../assets/designs/SF-MH-008.jpg
+  name: Teal and copper with handwork
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-008
+- image: ../../assets/designs/SF-MH-009.jpg
+  name: Green and gold stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-009
+- image: ../../assets/designs/SF-MH-010.jpg
+  name: Caramel stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-010
+- image: ../../assets/designs/SF-MH-011.jpg
+  name: Burgundy stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-011
+- image: ../../assets/designs/SF-MH-012.jpg
+  name: Black and gold stripe
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MH-012
+- image: ../../assets/designs/SF-MK-001.jpg
+  name: Emerald velvet with gold paisley
+  isNew: false
+  featured: false
+  hero: true
+  code: SF-MK-001
+- image: ../../assets/designs/SF-MK-002.jpg
+  name: Black velvet with gold paisley
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-MK-002

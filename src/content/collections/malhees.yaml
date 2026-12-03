@@ -1,8 +1,8 @@
 name: Malhees
 order: 6
 summary: Malhees in the latest designs, sold alone or with a set.
-description: We stock malhees alongside our dirac. Message us on WhatsApp for photos of the designs in
-  the shop today.
+description: We stock malhees alongside our dirac. Message us on WhatsApp for photos of the designs in the shop
+  today.
 fabric: Mixed fabrics
 priceFrom: 60
 palette:
@@ -10,3 +10,4 @@ palette:
 - '#33539E'
 - '#E8C27A'
 pattern: geometric
+items: []

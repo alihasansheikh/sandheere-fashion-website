@@ -1,8 +1,8 @@
 name: Fransawe
 order: 1
 summary: Dirac in original Fransawe chiffon, grade 1 and grade 2.
-description: We stock original Fransawe chiffon dirac in two grades, grade 1 and grade 2, with new prints
-  arriving twice a week. Buy the dirac alone or as a set with a matching gorgorad and garbasaar.
+description: We stock original Fransawe chiffon dirac in two grades, grade 1 and grade 2, with new prints arriving
+  twice a week. Buy the dirac alone or as a set with a matching gorgorad and garbasaar.
 fabric: Fransawe chiffon
 priceFrom: 60
 cover: ../../assets/designs/SF-FR-001.jpg
@@ -11,3 +11,22 @@ palette:
 - '#C2266E'
 - '#E8C27A'
 pattern: floral
+items:
+- image: ../../assets/designs/SF-FR-001.jpg
+  name: Amber and gold floral
+  isNew: false
+  featured: false
+  hero: true
+  code: SF-FR-001
+- image: ../../assets/designs/SF-FR-002.jpg
+  name: Olive and gold floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-FR-002
+- image: ../../assets/designs/SF-FR-003.jpg
+  name: Champagne and brown floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-FR-003

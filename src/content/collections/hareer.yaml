@@ -1,8 +1,8 @@
 name: Hareer
 order: 2
 summary: Smooth, light hareer with a soft sheen, for everyday wear and visits.
-description: Hareer is light and smooth with a gentle sheen. It drapes well and is comfortable for long
-  days, which makes it a favourite for everyday wear, family visits and gatherings.
+description: Hareer is light and smooth with a gentle sheen. It drapes well and is comfortable for long days, which
+  makes it a favourite for everyday wear, family visits and gatherings.
 fabric: Hareer
 priceFrom: 60
 cover: ../../assets/designs/SF-HR-005.jpg
@@ -11,3 +11,40 @@ palette:
 - '#6B3FA0'
 - '#E8C27A'
 pattern: paisley
+items:
+- image: ../../assets/designs/SF-HR-001.jpg
+  name: Pearl with red brushstrokes
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-001
+- image: ../../assets/designs/SF-HR-002.jpg
+  name: Black and white floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-002
+- image: ../../assets/designs/SF-HR-003.jpg
+  name: White with orange blooms
+  isNew: false
+  featured: true
+  hero: true
+  code: SF-HR-003
+- image: ../../assets/designs/SF-HR-004.jpg
+  name: Turquoise and brown floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-004
+- image: ../../assets/designs/SF-HR-005.jpg
+  name: Orange and black floral
+  isNew: false
+  featured: true
+  hero: true
+  code: SF-HR-005
+- image: ../../assets/designs/SF-HR-006.jpg
+  name: Red and black floral
+  isNew: false
+  featured: false
+  hero: false
+  code: SF-HR-006
