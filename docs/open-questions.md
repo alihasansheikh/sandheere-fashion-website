@@ -11,4 +11,4 @@ Assumptions currently on the site. Confirm or correct each, then update the file
 7. **"Half baa / full baa"** and **"malhees"** were in the product list. What are they, and should they be collections? (`src/content/collections.yaml`)
 8. **Business email:** none given. Add one for the footer and Google profile?
 9. **Photos:** 20 to 30 best designs, shop inside and outside, and the PDF catalogue.
-10. **Owner name on the site:** the story page names Syed Pir Muhammad (founder) and Muhammad Zahid (runs the shop today). OK to show both?
+10. **Names on the site:** the story page shows Syed Pir Muhammad (founder) and Muhammad Zahid (Client & Wholesale Contact, approved by ALi). Zahid is not described as an owner.

@@ -2,8 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import aboutPhoto from '../assets/designs/SF-MH-006.jpg';
+import zahidPhoto from '../assets/people/muhammad-zahid.jpg';
 import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../data/site';
+
+// The people behind the shop. Add the founder's photo here when it arrives (src/assets/people/).
+const people = [
+  { name: site.founder, role: `Founder, ${site.founded}`, photo: undefined, initials: 'SPM' },
+  { name: site.contact.name, role: site.contact.role, photo: zahidPhoto, initials: 'MZ' },
+];
 ---
 <Base title="Our story" description={`Sandheere Fashion has sold Somali dirac in Souk Somali, Deira, since ${site.founded}. Founded by ${site.founder}.`}>
   <section class="wrap page-head story-head">
@@ -11,11 +18,28 @@ import { site, whatsappLink } from '../data/site';
       <h1>Our story</h1>
       <p>
         Sandheere Fashion began in {site.founded}, when {site.founder} opened a dirac shop in Souk Somali, in the old
-        trading streets of Al Ras, Deira. More than twenty years later, the shop is still in the same souk, run by
-        {' '}{site.owner}.
+        trading streets of Al Ras, Deira. More than twenty years later, the shop is still in the same souk. Today
+        {' '}{site.contact.name} looks after our customers and wholesale buyers, and is the person you reach on WhatsApp.
       </p>
     </div>
     <div class="arch"><Photo src={aboutPhoto} alt="Emerald and gold makhmal dirac on display at Sandheere Fashion" sizes="16rem" /></div>
+  </section>
+
+  <section class="wrap people" aria-labelledby="people-title">
+    <h2 id="people-title">The people behind the shop</h2>
+    <ul>
+      {people.map((p) => (
+        <li>
+          <div class="headshot">
+            {p.photo ? <Photo src={p.photo} alt={`Portrait of ${p.name}`} sizes="11rem" /> : <span aria-hidden="true">{p.initials}</span>}
+          </div>
+          <div>
+            <h3>{p.name}</h3>
+            <p>{p.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="wrap section prose">
@@ -51,6 +75,19 @@ import { site, whatsappLink } from '../data/site';
   .story-head h1 { color: var(--ink); }
   .arch { aspect-ratio: 9 / 16; border-radius: var(--radius-photo); overflow: hidden;  max-width: 16rem; justify-self: end; width: 100%; }
   .arch :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .people { padding-top: clamp(1rem, 3vw, 2rem); }
+  .people h2 { font-size: var(--step-2); }
+  .people ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 4vw, 3rem); }
+  .people li { display: flex; align-items: center; gap: 1.1rem; }
+  .headshot {
+    width: clamp(7rem, 5rem + 6vw, 9.5rem); aspect-ratio: 1; flex: none;
+    border-radius: var(--radius-photo); overflow: hidden; background: var(--surface);
+    display: grid; place-items: center;
+  }
+  .headshot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .headshot span { font-family: var(--font-display); font-size: var(--step-2); color: var(--brand); letter-spacing: 0.02em; }
+  .people h3 { margin: 0 0 0.2rem; }
+  .people li p { margin: 0; color: var(--ink-soft); }
   .prose { padding-top: 1rem; }
   .big { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.3; color: var(--ink); max-width: 36ch; }
   .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 5vw, 4rem); margin: 1rem 0 0; }
