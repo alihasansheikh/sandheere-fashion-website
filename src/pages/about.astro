@@ -9,7 +9,7 @@ import { site, whatsappLink } from '../data/site';
 // The people behind the shop. Add the founder's photo here when it arrives (src/assets/people/).
 const people = [
   { name: site.founder, role: `Founder, ${site.founded}`, photo: undefined, initials: 'SPM' },
-  { name: site.owner, role: 'Owner', photo: zahidPhoto, initials: 'MZ' },
+  { name: site.contact.name, role: site.contact.role, photo: zahidPhoto, initials: 'MZ' },
 ];
 ---
 <Base title="Our story" description={`Sandheere Fashion has sold Somali dirac in Souk Somali, Deira, since ${site.founded}. Founded by ${site.founder}.`}>
@@ -18,20 +18,20 @@ const people = [
       <h1>Our story</h1>
       <p>
         Sandheere Fashion began in {site.founded}, when {site.founder} opened a dirac shop in Souk Somali, in the old
-        trading streets of Al Ras, Deira. More than twenty years later, the shop is still in the same souk, run by
-        {' '}{site.owner}.
+        trading streets of Al Ras, Deira. More than twenty years later, the shop is still in the same souk. Today
+        {' '}{site.contact.name} looks after our customers and wholesale buyers, and is the person you reach on WhatsApp.
       </p>
     </div>
     <div class="arch"><Photo src={aboutPhoto} alt="Emerald and gold makhmal dirac on display at Sandheere Fashion" sizes="16rem" /></div>
   </section>
 
   <section class="wrap people" aria-labelledby="people-title">
-    <h2 id="people-title">The family behind the shop</h2>
+    <h2 id="people-title">The people behind the shop</h2>
     <ul>
       {people.map((p) => (
         <li>
           <div class="headshot">
-            {p.photo ? <Photo src={p.photo} alt={`${p.name}, ${p.role.toLowerCase()} of Sandheere Fashion`} sizes="11rem" /> : <span aria-hidden="true">{p.initials}</span>}
+            {p.photo ? <Photo src={p.photo} alt={`Portrait of ${p.name}`} sizes="11rem" /> : <span aria-hidden="true">{p.initials}</span>}
           </div>
           <div>
             <h3>{p.name}</h3>

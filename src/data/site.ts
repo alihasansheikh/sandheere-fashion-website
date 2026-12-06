@@ -7,7 +7,8 @@ export const site = {
     'Somali dirac, gorgorad and garbasaar from Souk Somali in Deira, Dubai, since 2003. Visit the shop or order on WhatsApp. Wholesale shipping to Africa, the Gulf, Europe and North America.',
   founded: 2003,
   founder: 'Syed Pir Muhammad',
-  owner: 'Muhammad Zahid',
+  // The person customers and wholesale buyers reach through the website.
+  contact: { name: 'Muhammad Zahid', role: 'Client & Wholesale Contact' },
 
   phone: '+971521186492',
   phoneDisplay: '+971 52 118 6492',
