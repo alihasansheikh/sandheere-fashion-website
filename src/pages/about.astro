@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import aboutPhoto from '../assets/designs/SF-MH-006.jpg';
 import zahidPhoto from '../assets/people/muhammad-zahid.jpg';
+import pirPhoto from '../assets/people/syed-pir-muhammad.jpg';
 import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../data/site';
 
-// The people behind the shop. Add the founder's photo here when it arrives (src/assets/people/).
+// The people behind the shop. Photos live in src/assets/people/ as square headshots.
 const people = [
-  { name: site.founder, role: `Founder, ${site.founded}`, photo: undefined, initials: 'SPM' },
+  { name: site.founder, role: `Founder, ${site.founded}`, photo: pirPhoto, initials: 'SPM' },
   { name: site.contact.name, role: site.contact.role, photo: zahidPhoto, initials: 'MZ' },
 ];
 ---
